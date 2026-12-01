@@ -1107,6 +1107,15 @@ h2 .chip .i{width:12px;height:12px;vertical-align:-1px}
 .chx-main{padding-top:12px}
 body.modo-chat{background:var(--bg)}
 @media (max-width:480px){.chx-t small{display:none}.chx-seg button{padding:7px 9px}}
+.camp{border-radius:20px;padding:16px;background:linear-gradient(135deg,#FFF6D8,#FFE7A8);border:1px solid #F1C75B;color:#3A2A00;display:flex;flex-direction:column;gap:10px}
+.camp-h{display:flex;align-items:center;gap:12px}.camp-ic{font-size:34px;line-height:1}.camp h2{margin:0;font-size:22px;color:#3A2A00}.camp .eyebrow{color:#7A5A00}
+.camp-sub{margin:0;font-size:15px}
+.camp-eu{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}
+.camp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.camp-p{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:rgba(255,255,255,.7);border-radius:14px;padding:10px 4px}
+.camp-p.eu{background:#fff;box-shadow:0 0 0 2px #E2A800}
+.camp-p b{font-size:14px;line-height:1.2}.camp-p small{font-size:11.5px;color:#7A5A00}
+.camp-pend{font-size:14px}.camp-pend summary{cursor:pointer;font-weight:800}.camp-pend ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
 .passos-av{margin:8px 0 12px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}
 @media (max-width:430px){.ch-abas button{flex-direction:column;gap:2px;font-size:12px;padding-left:2px;padding-right:2px;min-height:48px}.ch-abas button .ch-badge{position:absolute;top:2px;right:4px}.ch-abas button{position:relative}}
 .chg-sep{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 4px 2px}
@@ -1306,7 +1315,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261125204939';const APP_NUM='1.41';
+const APP_VERSION='20261201125045';const APP_NUM='1.42';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1479,6 +1488,7 @@ function cHoje(me){
     ${falt.length?`<p class="miss" style="margin:8px 0 0">Faltou: ${falt.map(i=>esc(i[1])).join(', ')}</p>`:''}</div></section>`}
   return `<div style="display:flex;align-items:center;gap:12px">${avatar(me,52)}<div style="flex:1;min-width:0"><div class="eyebrow">Olá,</div><h1 style="font-size:24px">${esc(String(me.nome).split(' ')[0])}</h1></div><span class="gchip">${esc(GRUPOS[me.grupo].um)}</span></div>
     ${destaqueHojeCard(me)}
+    ${campeoesCard(false)}
     ${colegasCard()}
     ${chatCard()}
     ${recadosCard()}
@@ -1524,7 +1534,9 @@ function vPlay(){
 function cRanking(me){
   const ano=S.rkModo==='ano',per=ano?anoKey():mesKey(),rk=ranking(S.pub,per,me.grupo),p=premioDe(S.pub,per,me.grupo);
   const mine=rk.find(x=>x.c.id===me.id);
+  const campH=campeoesCard(false);
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="font-size:24px">Ranking · ${esc(GRUPOS[me.grupo].nome)}</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="ctab" data-k="desemp">${ic('target')} Meu desempenho</button><button class="btn sm alt" data-act="ctab" data-k="hist">${ic('calendar')} Meu histórico</button></div></div>
+    ${campH}
     <div class="seg" style="grid-template-columns:repeat(2,1fr)"><button class="${ano?'':'on'}" data-act="rkModo" data-k="mes">${ic('calendar')} Este mês<small style="text-transform:capitalize">${esc(mesCurto(mesKey()))}</small></button><button class="${ano?'on':''}" data-act="rkModo" data-k="ano">${ic('trophy')} Ano ${anoKey()}<small>acumulado</small></button></div>
     <p class="muted" style="margin:0;font-size:14px">${ano?'Os pontos acumulam de janeiro a dezembro e não zeram. No fim do ano, o top 3 do seu grupo ganha os prêmios do ano da sua categoria.':'Aqui você vê só os pontos feitos neste mês. Todos eles também somam no ranking do ano, que é o que vale para os prêmios e não zera.'}</p>
     ${prizesHtml(p)?`<section><div class="sec-h"><h2>${ano?'Prêmios do fim do ano':'Prêmios do mês'}</h2></div>${prizesHtml(p)}</section>`:''}
@@ -1589,7 +1601,7 @@ function aRanking(){
   const nAval=d.avaliacoes.filter(a=>noPeriodo(mes,a.mes)).length,nQ=d.quizzes.filter(q=>noPeriodo(mes,q.mes)).length;
   const bloco=g=>{const p=premioDe(d,mes,g),rk=ranking(d,mes,g),top=rk.filter(x=>x.total>0).slice(0,3);
     const pd=(x,cls)=>x?`<div class="pd ${cls}"><span class="medal-e">${MED[x.pos]||x.pos+'º'}</span>${avatar(x.c,cls==='p1'?64:52)}<span class="nm">${esc(x.c.nome)}</span><span class="pt num">${x.total}</span>${p['p'+x.pos]?`<span class="prz">${esc(p['p'+x.pos])}</span>`:''}</div>`:'<div></div>';
-    return `<section class="stack" style="gap:12px"><h2 style="font-size:20px">${esc(GRUPOS[g].nome)}</h2>
+    return `${campeoesCard(true)}<section class="stack" style="gap:12px"><h2 style="font-size:20px">${esc(GRUPOS[g].nome)}</h2>
       ${top.length?`<div class="podium">${pd(top[1],'p2')}${pd(top[0],'p1')}${pd(top[2],'p3')}</div>`:'<div class="empty">Sem pontos ainda.</div>'}
       <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th class="r">Aval.</th><th class="r">Quiz</th><th class="r">Dest.</th><th class="r" title="+1 ponto por treinamento concluído">Trein.</th><th class="r">Total</th></tr></thead><tbody>${rk.map(x=>`<tr><td class="num">${x.pos}º</td><td><button class="whobtn" data-act="fbVer" data-id="${esc(x.c.id)}" title="Ver desempenho"><span class="who">${avatar(x.c,28)}${esc(x.c.nome)}${pesoDe(x.c)>1?' <small class="chip gold" title="Escala 12x36: avaliação vale em dobro">x2</small>':''}</span></button></td><td class="r num">${x.aval}</td><td class="r num">${x.quiz}</td><td class="r num">${x.dest||0}</td><td class="r num">${x.trein||0}</td><td class="r num"><b>${x.total}</b></td></tr>`).join('')}</tbody></table></div></section>`};
   return `<div class="seg" style="grid-template-columns:repeat(2,1fr);max-width:420px"><button class="${ano?'':'on'}" data-act="admModo" data-k="mes">${ic('calendar')} Do mês</button><button class="${ano?'on':''}" data-act="admModo" data-k="ano">${ic('trophy')} Do ano (acumulado)</button></div>
@@ -3562,7 +3574,7 @@ function aTreinos(){
   return `${d.temIA?'':`<section class="panel stack" style="gap:10px;border-color:#F3D08A;background:#FFFBF0"><h2 style="font-size:18px">${ic('sparkles')} Ligue a IA para gerar os resumos</h2>
      <p class="muted" style="margin:0">A IA (Gemini) assiste o vídeo e escreve a transcrição, o resumo, os pontos importantes, o infográfico e as perguntas. Enquanto ela não estiver ligada, você ainda pode subir vídeos e escrever o resumo à mão.</p>
      <div><button class="btn sm" data-act="trTestarIA">${ic('refresh')} Já salvei a chave: testar a IA</button></div></section>`}
-   <section class="stack" style="gap:12px"><div class="toolbar"><div class="grp"><h2 style="font-size:20px">${ic('grad')} Treinamentos</h2><span class="muted num">${d.treinos.length}</span></div>
+   ${campeoesCard(true)}<section class="stack" style="gap:12px"><div class="toolbar"><div class="grp"><h2 style="font-size:20px">${ic('grad')} Treinamentos</h2><span class="muted num">${d.treinos.length}</span></div>
      <button class="btn sm" data-act="trNovo">${ic('plus')} Novo treinamento</button></div>
      ${cats.length>1?`<div class="filtros"><button class="${!S.trCat?'on':''}" data-act="trCat" data-k="">Todos</button>${cats.map(c=>`<button class="${S.trCat===c?'on':''}" data-act="trCat" data-k="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
      ${ts.length?`<div class="trgrid">${ts.map(t=>{const alvo=equipeAlvo(t).length,n=conc(t);return `<button class="trcard" data-act="trAbrir" data-id="${esc(t.id)}">${trThumb(t,alvo?n/alvo*100:0)}
@@ -4898,6 +4910,29 @@ function avisosBloqueados(){
     <p class="muted" style="font-size:14px">Se não achar, em celular Android dá para ir em <b>Configurações → Apps → soDEXo (ou Chrome) → Notificações</b>.</p>
     <div class="acts"><button class="btn" data-act="close">Entendi</button></div>`);
 }
+
+/* =====================================================================
+   CAMPEÕES DOS TREINAMENTOS — quem concluiu todos os treinamentos do mês
+   (mostrado durante o mês seguinte, na equipe e na gestão)
+   ===================================================================== */
+Object.assign(RPC,{campeoes:['campeoes_treino',['p_pin']]});
+Object.assign(MOCK,{campeoes:()=>{const eq=((S.pub||S.adm||{}).equipe||[]).slice(0,4);return {anterior:{mes:'2026-11',treinos:4,titulos:[],campeoes:eq.slice(0,3).map(e=>({id:e.id,nome:e.nome,grupo:e.grupo,feitos:4,total:4})),pendentes:eq.slice(3).map(e=>({id:e.id,nome:e.nome,grupo:e.grupo,feitos:1,total:4}))},atual:{mes:'2026-12',treinos:0,campeoes:[],pendentes:[]}}}});
+async function carregarCampeoes(){const pin=S.view==='admin'?adminPin:S.me&&S.me.pin;if(!pin||S.campLendo)return;S.campLendo=true;
+  try{S.camp=await call('campeoes',pin);if(!frOcupado())render()}catch(e){}finally{S.campLendo=false}}
+function campeoesCard(gestao){
+  if(!S.camp){carregarCampeoes();return ''}
+  const a=S.camp.anterior;if(!a||!a.treinos||!a.campeoes.length)return '';
+  const mes=MESES[+a.mes.slice(5)-1],eq=(gestao?S.adm&&S.adm.equipe:S.pub&&S.pub.equipe)||[];
+  const pess=x=>eq.find(e=>e.id===x.id)||{id:x.id,nome:x.nome};
+  const souEu=!gestao&&S.me&&a.campeoes.some(x=>x.id===S.me.id);
+  return `<section class="camp">
+    <div class="camp-h"><span class="camp-ic">🏆</span><div><div class="eyebrow">Campeões dos treinamentos</div><h2>${esc(mes[0].toUpperCase()+mes.slice(1))}</h2></div></div>
+    <p class="camp-sub">Concluíram <b>todos os ${a.treinos} treinamentos</b> do mês de ${esc(mes)}. Parabéns! 👏</p>
+    ${souEu?`<div class="camp-eu">⭐ <b>Você está entre os campeões!</b> Obrigado pela dedicação.</div>`:''}
+    <div class="camp-l">${a.campeoes.map(x=>{const c=pess(x);return `<div class="camp-p ${S.me&&!gestao&&x.id===S.me.id?'eu':''}">${avatar(c,48)}<b>${esc(String(c.nome).split(' ')[0])}</b><small>${esc(setorNome(x.grupo,true))}</small></div>`}).join('')}</div>
+    ${gestao&&a.pendentes.length?`<details class="camp-pend"><summary>Não concluíram todos (${a.pendentes.length})</summary><ul>${a.pendentes.map(x=>`<li><b>${esc(x.nome)}</b> · ${esc(setorNome(x.grupo,true))} · ${x.feitos} de ${x.total}</li>`).join('')}</ul></details>`:''}
+  </section>`;
+}
 let TV_MODE=false;try{TV_MODE=new URLSearchParams(location.search).has('tv')}catch(e){}
 if(TV_MODE){S.view='tv';iniciarTv();tvPintar(true)}
 else{
@@ -4913,7 +4948,7 @@ if(S.me&&S.view==='home')registrar('abriu');
 render();
 if(S.view==='admin')carregarGestao();
 carregar();
-setTimeout(()=>{if(S.me&&S.view==='home'){carregarChat();carregarForum()}if(S.view==='admin'&&adminPin){carregarChatG();carregarForumG()}},1500);
+setTimeout(()=>{carregarCampeoes();if(S.me&&S.view==='home'){carregarChat();carregarForum()}if(S.view==='admin'&&adminPin){carregarChatG();carregarForumG()}},1500);
 try{if(new URLSearchParams(location.search).has('gestao')&&S.view!=='admin'){S.view='adminLogin';S.pin='';S.pinErr='';render()}}catch(e){}
 }
 </script>
