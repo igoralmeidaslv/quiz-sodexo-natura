@@ -1323,7 +1323,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261202170559';const APP_NUM='1.43';
+const APP_VERSION='20261202175703';const APP_NUM='1.44';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -3297,7 +3297,7 @@ function cColegas(me){
   const c=S.col;if(!c)return carregando('Abrindo…');
   const volta=`<div><button class="link" data-act="ctab" data-k="hoje" style="padding:0">${ic('chevL')} Hoje</button></div>`;
   const verMinhas=`<button class="cta" data-act="ctab" data-k="minhasav"><span class="ic">${ic('star')}</span><span style="flex:1;min-width:0"><b style="display:block">Ver o que os colegas acham de você</b><small style="display:block;font-weight:600">Anônimo · você não sabe quem escreveu</small></span>${ic('chevR')}</button>`;
-  if(!c.aberto)return volta+verMinhas+`<div class="empty">A avaliação dos colegas abre nos fins de semana e nos dias que a gestão liberar.</div>`;
+  if(!c.aberto)return volta+verMinhas+`<div class="empty">A avaliação dos colegas está fechada no momento.</div>`;
   if(S.colAlvo&&S.colTipo==='g'){const a=(c.gestoras||[]).find(x=>x.id===S.colAlvo);M.colNotas=M.colNotas||{};
     if(a)return `<div><button class="link" data-act="colVoltar" style="padding:0">${ic('chevL')} Voltar</button></div>
      <section class="panel"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">${avatar(a,52)}<div><div class="eyebrow">Avaliando a gestão</div><h2 style="font-size:20px;margin:0">${esc(a.nome)}</h2>${a.cargo?`<small class="muted">${esc(a.cargo)}</small>`:''}</div></div>
@@ -3388,8 +3388,8 @@ function aColegas(){
        <details style="margin-top:8px"><summary class="link" style="cursor:pointer;font-weight:800">Ver quem avaliou</summary><div class="avlist">${ls.map(a=>`<div class="avc"><b>${esc(nome(a.autorId))}</b>${(()=>{const au=eq.find(x=>x.id===a.autorId);return au&&GRUPOS[au.grupo]&&au.grupo!==c.grupo?` <small class="chip off">${esc(GRUPOS[au.grupo].nome)}</small>`:''})()} · <span class="muted">${esc(diaLabel(a.data))}</span><br>${CRIT_COL.map(([k,l])=>`${esc(l.split(' ').slice(-1)[0]==='EPI'?'EPI':l)}: <b class="num">${a.notas[k]}</b>`).join(' · ')}${a.comentario?`<br><i style="${a.oculto?'text-decoration:line-through;opacity:.6':''}">“${esc(a.comentario)}”</i> <button class="link" style="font-size:13px" data-act="colOcultar" data-id="${a.id}" data-k="${a.oculto?'0':'1'}">${a.oculto?'Mostrar de novo para a pessoa':'Esconder da pessoa'}</button>`:''}${a.oculto?'<br><small class="chip off">Escondida da pessoa avaliada</small>':''}</div>`).join('')}</div></details>`:''}</div>`}).join('')}</section>`};
   return `<section class="stack" style="gap:6px"><h2 style="font-size:20px">${ic('users')} Colegas avaliam</h2><p class="muted" style="margin:0">A equipe avalia <b>qualquer colega</b>, de todos os grupos, e também <b>a gestão</b>, com 1 a 5 estrelas. Entre colegas é anônimo, e aqui a gestão vê quem avaliou. Na avaliação da gestão, vocês veem quem enviou cada nota e recado, e os colegas não veem. Não vale pontos no ranking.</p></section>
    ${minhaAvalHtml()}
-   <section class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${fds?'Hoje é fim de semana: a avaliação já está aberta.':lib?'Avaliação liberada hoje.':'Hoje a avaliação está fechada.'}</b><br><small class="muted">${fds?'Abre sozinha aos sábados e domingos.':'Vai ficar fora hoje? Libere para a equipe avaliar.'}</small></div>
-     ${fds?'':`<button class="switch ${lib?'on':''}" data-act="colLiberar" role="switch" aria-checked="${lib}" aria-label="Liberar avaliação hoje"></button>`}</section>
+   <section class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>✅ A avaliação dos colegas fica aberta todos os dias</b><br><small class="muted">De domingo a domingo, sem precisar liberar. A equipe pode avaliar quando quiser.</small></div>
+</section>
    <div class="seg" style="grid-template-columns:repeat(3,1fr);max-width:420px">${[[7,'7 dias'],[30,'30 dias'],[90,'90 dias']].map(([n,l])=>`<button class="${S.colDias===n?'on':''}" data-act="colDias" data-k="${n}">${l}</button>`).join('')}</div>
    <p class="muted" style="margin:0;font-size:13px">${g.avals.length} avaliações nos últimos ${S.colDias} dias. Nota abaixo de 3 aparece em vermelho.</p>
    ${ORDEM_G.map(grupoBloco).join('')}`;
