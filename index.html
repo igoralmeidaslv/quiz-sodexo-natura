@@ -1116,6 +1116,14 @@ body.modo-chat{background:var(--bg)}
 .camp-p.eu{background:#fff;box-shadow:0 0 0 2px #E2A800}
 .camp-p b{font-size:14px;line-height:1.2}.camp-p small{font-size:11.5px;color:#7A5A00}
 .camp-pend{font-size:14px}.camp-pend summary{cursor:pointer;font-weight:800}.camp-pend ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
+.mav-bar{display:grid;grid-template-columns:minmax(0,1fr) 90px 34px;gap:10px;align-items:center;font-size:14px}
+.mav-tr{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}.mav-tr i{display:block;height:100%;background:var(--brand);border-radius:99px}.mav-tr i.ok{background:var(--ok)}.mav-tr i.bx{background:#E2A800}
+.mav-bar b{text-align:right}
+.mav-res{display:grid;gap:6px;font-size:14px}.mav-res>div{border-radius:12px;padding:8px 12px}.mav-res .ok{background:var(--ok-soft)}.mav-res .mel{background:#FFF4D6}
+.mav-com{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px}.mav-com.nova{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.mav-q{font-size:15px;line-height:1.45;font-style:italic}.mav-q.sm{font-size:14px;margin-top:6px}.nv{color:var(--brand)}
+.mav-mes summary{cursor:pointer}.mav-it{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:3px}.mav-it:first-of-type{margin-top:8px}
+.mav-l{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.mav-st i{font-style:normal;color:#D7DCEA;font-size:15px}.mav-st i.on{color:#E2A800}
 .passos-av{margin:8px 0 12px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}
 @media (max-width:430px){.ch-abas button{flex-direction:column;gap:2px;font-size:12px;padding-left:2px;padding-right:2px;min-height:48px}.ch-abas button .ch-badge{position:absolute;top:2px;right:4px}.ch-abas button{position:relative}}
 .chg-sep{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 4px 2px}
@@ -1315,7 +1323,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261201125045';const APP_NUM='1.42';
+const APP_VERSION='20261202170559';const APP_NUM='1.43';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1461,7 +1469,7 @@ function vHome(){
   let body;
   if(S.play)return vPlay();
   if(S.ctab==='chat')return chxTop('Chat soDEXo',esc(GRUPOS[me.grupo].nome)+' · '+esc(String(me.nome).split(' ')[0]))+`<main class="wrap stack ch-main chx-main">${cChat(me)}</main>`;
-  if(S.ctab==='tarefas'&&me.grupo==='lim')body=cTarefas(me);else if(S.ctab==='colegas')body=cColegas(me);else if(S.ctab==='cursos')body=cCursos(me);else if(S.ctab==='escala')body=cEscala(me);else if(S.ctab==='quiz')body=cQuiz(me);else if(S.ctab==='ranking')body=cRanking(me);else if(S.ctab==='hist')body=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="link" data-act="ctab" data-k="ranking" style="padding:0">${ic('chevL')} Ranking</button></div>`+cHist(me);else if(S.ctab==='desemp'){body=cDesemp(me);marcarRecadosLidos()}else body=cHoje(me);
+  if(S.ctab==='minhasav')body=cMinhasAv(me);else if(S.ctab==='tarefas'&&me.grupo==='lim')body=cTarefas(me);else if(S.ctab==='colegas')body=cColegas(me);else if(S.ctab==='cursos')body=cCursos(me);else if(S.ctab==='escala')body=cEscala(me);else if(S.ctab==='quiz')body=cQuiz(me);else if(S.ctab==='ranking')body=cRanking(me);else if(S.ctab==='hist')body=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="link" data-act="ctab" data-k="ranking" style="padding:0">${ic('chevL')} Ranking</button></div>`+cHist(me);else if(S.ctab==='desemp'){body=cDesemp(me);marcarRecadosLidos()}else body=cHoje(me);
   const nChat=chNao(),chatB=`<button class="ghost icob ch-top ${S.ctab==='chat'?'on':''}" data-act="ctab" data-k="chat" aria-label="Chat${nChat?', '+nChat+' mensagens novas':''}" title="Chat">${ic('message')}${nChat?`<span class="ch-badge num">${nChat>9?'9+':nChat}</span>`:''}</button>`;
   return topbar(GRUPOS[me.grupo]?GRUPOS[me.grupo].nome:'Unidade Natura',`<span class="topr">${chatB}${sair}</span>`)+`<main class="wrap stack ${S.ctab==='chat'?'ch-main':''}">${body}</main>`+(S.ctab==='chat'?'':footer())+bnav();
 }
@@ -1491,6 +1499,7 @@ function cHoje(me){
     ${campeoesCard(false)}
     ${colegasCard()}
     ${chatCard()}
+    ${minhasAvCard()}
     ${recadosCard()}
     ${scoreCard(me)}
     ${fbCard(me)}
@@ -3287,7 +3296,8 @@ let _colCarregou=0;function carregarColegasUmaVez(){if(Date.now()-_colCarregou>6
 function cColegas(me){
   const c=S.col;if(!c)return carregando('Abrindo…');
   const volta=`<div><button class="link" data-act="ctab" data-k="hoje" style="padding:0">${ic('chevL')} Hoje</button></div>`;
-  if(!c.aberto)return volta+`<div class="empty">A avaliação dos colegas abre nos fins de semana e nos dias que a gestão liberar.</div>`;
+  const verMinhas=`<button class="cta" data-act="ctab" data-k="minhasav"><span class="ic">${ic('star')}</span><span style="flex:1;min-width:0"><b style="display:block">Ver o que os colegas acham de você</b><small style="display:block;font-weight:600">Anônimo · você não sabe quem escreveu</small></span>${ic('chevR')}</button>`;
+  if(!c.aberto)return volta+verMinhas+`<div class="empty">A avaliação dos colegas abre nos fins de semana e nos dias que a gestão liberar.</div>`;
   if(S.colAlvo&&S.colTipo==='g'){const a=(c.gestoras||[]).find(x=>x.id===S.colAlvo);M.colNotas=M.colNotas||{};
     if(a)return `<div><button class="link" data-act="colVoltar" style="padding:0">${ic('chevL')} Voltar</button></div>
      <section class="panel"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">${avatar(a,52)}<div><div class="eyebrow">Avaliando a gestão</div><h2 style="font-size:20px;margin:0">${esc(a.nome)}</h2>${a.cargo?`<small class="muted">${esc(a.cargo)}</small>`:''}</div></div>
@@ -3300,7 +3310,7 @@ function cColegas(me){
     return `<div><button class="link" data-act="colVoltar" style="padding:0">${ic('chevL')} Colegas</button></div>
      <section class="panel"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">${avatar(a,52)}<div><div class="eyebrow">Avaliando</div><h2 style="font-size:20px;margin:0">${esc(a.nome)}</h2></div></div>
      ${CRIT_COL.map(([k,l,h])=>`<div class="crit2"><span><b>${esc(l)}</b><br><small>${esc(h)}</small></span><div class="stars" role="radiogroup" aria-label="${esc(l)}">${[1,2,3,4,5].map(n=>`<button class="${(M.colNotas[k]||0)>=n?'on':''}" data-act="colNota" data-k="${k}" data-n="${n}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div>`).join('')}
-     <div class="fld"><label for="col-com">Comentário (opcional)</label><textarea id="col-com" maxlength="300" style="min-height:70px" placeholder="Ex.: Sempre ajuda na montagem do almoço."></textarea></div>
+     <div class="fld"><label for="col-com">Comentário (opcional)</label><textarea id="col-com" maxlength="300" style="min-height:70px" placeholder="Ex.: Sempre ajuda na montagem do almoço."></textarea><small class="muted" style="display:block;margin-top:4px">A pessoa vai ler seu recado e suas estrelas, <b>sem saber quem escreveu</b>. Seja sincero e respeitoso.</small></div>
      <p class="muted" style="font-size:13px;margin:0 0 12px">${ic('eye')} <b>Seus colegas não veem quem avaliou.</b> A gestão vê, para acompanhar a equipe. Seja justo e respeitoso.</p>
      <button class="btn" style="width:100%" data-act="colEnviar">Enviar avaliação</button></section>`}
   const f=new Set(c.feitas);
@@ -3375,7 +3385,7 @@ function aColegas(){
     return `<section class="stack" style="gap:10px"><h2 style="font-size:18px">${esc(GRUPOS[gr].nome)}</h2>${cs.map(c=>{const ls=porAlvo[c.id]||[];
       return `<div class="panel" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:12px">${avatar(c,40)}<span style="flex:1;min-width:0"><b>${esc(c.nome)}</b><br><small class="muted">${ls.length?`${ls.length} avaliaç${ls.length>1?'ões':'ão'} de colegas`:'Nenhuma avaliação no período'}</small></span>${ls.length?`<span class="chip ${md(ls,'epi')+md(ls,'processos')+md(ls,'educacao')+md(ls,'cordialidade')+md(ls,'equipe')>=20?'ok':'gold'} num">${f1(CRIT_COL.reduce((s,[k])=>s+md(ls,k),0)/5)} / 5</span>`:''}</div>
        ${ls.length?`<div class="medias">${CRIT_COL.map(([k,l])=>`<div class="${md(ls,k)<3?'bx':''}"><b class="num">${f1(md(ls,k))}</b>${esc(l.split(' ')[0]==='Uso'?'EPI':l.split(' ')[0]==='Segue'?'Processos':l.split(' ')[0]==='Trabalho'?'Equipe':l.split(' ')[0])}</div>`).join('')}</div>
-       <details style="margin-top:8px"><summary class="link" style="cursor:pointer;font-weight:800">Ver quem avaliou</summary><div class="avlist">${ls.map(a=>`<div class="avc"><b>${esc(nome(a.autorId))}</b>${(()=>{const au=eq.find(x=>x.id===a.autorId);return au&&GRUPOS[au.grupo]&&au.grupo!==c.grupo?` <small class="chip off">${esc(GRUPOS[au.grupo].nome)}</small>`:''})()} · <span class="muted">${esc(diaLabel(a.data))}</span><br>${CRIT_COL.map(([k,l])=>`${esc(l.split(' ').slice(-1)[0]==='EPI'?'EPI':l)}: <b class="num">${a.notas[k]}</b>`).join(' · ')}${a.comentario?`<br><i>“${esc(a.comentario)}”</i>`:''}</div>`).join('')}</div></details>`:''}</div>`}).join('')}</section>`};
+       <details style="margin-top:8px"><summary class="link" style="cursor:pointer;font-weight:800">Ver quem avaliou</summary><div class="avlist">${ls.map(a=>`<div class="avc"><b>${esc(nome(a.autorId))}</b>${(()=>{const au=eq.find(x=>x.id===a.autorId);return au&&GRUPOS[au.grupo]&&au.grupo!==c.grupo?` <small class="chip off">${esc(GRUPOS[au.grupo].nome)}</small>`:''})()} · <span class="muted">${esc(diaLabel(a.data))}</span><br>${CRIT_COL.map(([k,l])=>`${esc(l.split(' ').slice(-1)[0]==='EPI'?'EPI':l)}: <b class="num">${a.notas[k]}</b>`).join(' · ')}${a.comentario?`<br><i style="${a.oculto?'text-decoration:line-through;opacity:.6':''}">“${esc(a.comentario)}”</i> <button class="link" style="font-size:13px" data-act="colOcultar" data-id="${a.id}" data-k="${a.oculto?'0':'1'}">${a.oculto?'Mostrar de novo para a pessoa':'Esconder da pessoa'}</button>`:''}${a.oculto?'<br><small class="chip off">Escondida da pessoa avaliada</small>':''}</div>`).join('')}</div></details>`:''}</div>`}).join('')}</section>`};
   return `<section class="stack" style="gap:6px"><h2 style="font-size:20px">${ic('users')} Colegas avaliam</h2><p class="muted" style="margin:0">A equipe avalia <b>qualquer colega</b>, de todos os grupos, e também <b>a gestão</b>, com 1 a 5 estrelas. Entre colegas é anônimo, e aqui a gestão vê quem avaliou. Na avaliação da gestão, vocês veem quem enviou cada nota e recado, e os colegas não veem. Não vale pontos no ranking.</p></section>
    ${minhaAvalHtml()}
    <section class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${fds?'Hoje é fim de semana: a avaliação já está aberta.':lib?'Avaliação liberada hoje.':'Hoje a avaliação está fechada.'}</b><br><small class="muted">${fds?'Abre sozinha aos sábados e domingos.':'Vai ficar fora hoje? Libere para a equipe avaliar.'}</small></div>
@@ -4109,6 +4119,7 @@ function feedbackHtml(d,c,per,voce){
 function cDesemp(me){
   const ano=S.fbModo==='ano',per=ano?anoKey():mesKey();
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="link" data-act="ctab" data-k="hoje" style="padding:0">${ic('chevL')} Voltar</button></div>
+    <button class="cta" data-act="ctab" data-k="minhasav"><span class="ic">${ic('star')}</span><span style="flex:1;min-width:0"><b style="display:block">O que os colegas acham de você</b><small style="display:block;font-weight:600">Avaliações anônimas dos colegas${S.mav&&S.mav.novas?' · '+S.mav.novas+' nova'+(S.mav.novas>1?'s':''):''}</small></span>${ic('chevR')}</button>
     <div><h1 style="font-size:24px">Meu desempenho</h1><p class="muted" style="margin:4px 0 0">Seu feedback automático: o que está indo bem, o que melhorar e de onde vêm seus pontos. Atualiza sozinho a cada avaliação.</p></div>
     <div class="seg" style="grid-template-columns:repeat(2,1fr)"><button class="${ano?'':'on'}" data-act="fbModo" data-k="mes">${ic('calendar')} Este mês</button><button class="${ano?'on':''}" data-act="fbModo" data-k="ano">${ic('trophy')} Ano ${anoKey()}</button></div>
     ${recadosSecao()}
@@ -4933,6 +4944,41 @@ function campeoesCard(gestao){
     ${gestao&&a.pendentes.length?`<details class="camp-pend"><summary>Não concluíram todos (${a.pendentes.length})</summary><ul>${a.pendentes.map(x=>`<li><b>${esc(x.nome)}</b> · ${esc(setorNome(x.grupo,true))} · ${x.feitos} de ${x.total}</li>`).join('')}</ul></details>`:''}
   </section>`;
 }
+
+/* =====================================================================
+   AVALIAÇÕES QUE EU RECEBI DOS COLEGAS — anônimas (sem nome e sem o dia)
+   ===================================================================== */
+Object.assign(RPC,{minhasAvCol:['minhas_avaliacoes_colegas',['p_pin']],minhasAvColLidas:['minhas_avaliacoes_lidas',['p_pin','p_ate']],colegasOcultar:['colegas_ocultar',['p_pin','p_id','p_oculto']]});
+async function carregarMinhasAv(){if(!S.me||S.mavLendo)return;S.mavLendo=true;try{S.mav=await call('minhasAvCol',S.me.pin);if(S.view==='home'&&(S.ctab==='hoje'||S.ctab==='minhasav')&&!frOcupado())render()}catch(e){}finally{S.mavLendo=false}}
+function minhasAvCard(){const m=S.mav;if(!m||!m.novas)return '';
+  return `<button class="cta rec-cta" data-act="ctab" data-k="minhasav"><span class="ic">${ic('star')}</span><span style="flex:1;min-width:0"><b style="display:block">Você recebeu ${m.novas} avaliaç${m.novas>1?'ões novas':'ão nova'} dos colegas</b><small style="display:block;font-weight:600">Anônimas · veja o que está bom e o que melhorar</small></span>${ic('chevR')}</button>`}
+function estrelas(n){return `<span class="mav-st" aria-label="${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('')}</span>`}
+function cMinhasAv(me){
+  const m=S.mav,volta=`<div><button class="link" data-act="ctab" data-k="hoje" style="padding:0">${ic('chevL')} Hoje</button></div>`;
+  if(!m){carregarMinhasAv();return volta+carregando('Abrindo…')}
+  if(m.novas&&m.ultimo){const ult=m.ultimo;setTimeout(()=>{call('minhasAvColLidas',S.me.pin,ult).catch(()=>{});if(S.mav)S.mav.novas=0},800)}
+  const intro=`<div><h1 style="font-size:24px">O que os colegas acham de você</h1><p class="muted" style="margin:4px 0 0">Avaliações dos últimos 3 meses.</p></div>
+    <div class="anon info">${ic('eye')}<span><b>É anônimo:</b> você não sabe quem escreveu, e ninguém sabe o que você recebeu. Use para crescer. 💙</span></div>`;
+  if(!m.n)return volta+intro+`<div class="empty">Você ainda não recebeu avaliações dos colegas nos últimos 3 meses.</div>`;
+  const med=m.medias||{},crs=CRIT_COL.filter(([k])=>med[k]!=null);
+  const melhor=crs.slice().sort((a,b)=>med[b[0]]-med[a[0]])[0],pior=crs.slice().sort((a,b)=>med[a[0]]-med[b[0]])[0];
+  const coments=m.itens.filter(x=>x.comentario);
+  const porMes={};m.itens.forEach(x=>{(porMes[x.mes]=porMes[x.mes]||[]).push(x)});
+  return volta+intro+`
+    <section class="panel stack" style="gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="font-size:18px;margin:0">Sua média</h2><span class="muted num" style="font-size:14px">${m.n} avaliaç${m.n>1?'ões':'ão'}</span></div>
+      ${crs.map(([k,l])=>{const v=+med[k];return `<div class="mav-bar"><span>${esc(l)}</span><div class="mav-tr"><i style="width:${v/5*100}%" class="${v<3.5?'bx':v>=4.5?'ok':''}"></i></div><b class="num">${v.toFixed(1)}</b></div>`}).join('')}
+      ${melhor&&pior&&melhor[0]!==pior[0]?`<div class="mav-res"><div class="ok">👏 <b>Seu ponto forte:</b> ${esc(melhor[1])}</div>${+med[pior[0]]<4.5?`<div class="mel">🎯 <b>Onde melhorar:</b> ${esc(pior[1])}</div>`:''}</div>`:''}
+    </section>
+    ${coments.length?`<section class="stack" style="gap:8px"><h2 style="font-size:18px;margin:0">Recados dos colegas (${coments.length})</h2>${coments.map(x=>`<div class="mav-com ${x.nova?'nova':''}"><div class="mav-q">“${esc(x.comentario)}”</div><small class="muted">Um colega · ${esc(mesNomeK(x.mes))}${x.nova?' · <b class="nv">nova</b>':''}</small></div>`).join('')}</section>`:''}
+    <section class="stack" style="gap:8px"><h2 style="font-size:18px;margin:0">Todas as avaliações</h2>
+      ${Object.keys(porMes).sort().reverse().map(mk=>`<details class="panel mav-mes" ${mk===Object.keys(porMes).sort().reverse()[0]?'open':''}><summary><b style="text-transform:capitalize">${esc(mesNomeK(mk))}</b> <span class="muted">· ${porMes[mk].length}</span></summary>
+        ${porMes[mk].map(x=>`<div class="mav-it">${CRIT_COL.map(([k,l])=>x.notas[k]!=null?`<div class="mav-l"><span>${esc(l)}</span>${estrelas(+x.notas[k])}</div>`:'').join('')}${x.comentario?`<div class="mav-q sm">“${esc(x.comentario)}”</div>`:''}</div>`).join('')}</details>`).join('')}
+    </section>`;
+}
+function mesNomeK(k){const [a,m]=String(k).split('-');return (MESES[+m-1]||k)+(a&&+a!==new Date().getFullYear()?' de '+a:'')}
+A.colOcultar=async(d,b)=>{b.disabled=true;try{await call('colegasOcultar',adminPin,+d.id,d.k==='1');toast(d.k==='1'?'Comentário escondido da pessoa avaliada.':'Comentário visível de novo para a pessoa.');await carregarColegasG()}catch(e){toast(msg(e));b.disabled=false}};
+Object.assign(MOCK,{minhasAvCol:()=>({ultimo:3,novas:2,n:3,medias:{epi:4.7,processos:4.3,educacao:5,cordialidade:4.7,equipe:3.7},itens:[{mes:'2026-12',notas:{epi:5,processos:4,educacao:5,cordialidade:5,equipe:3},comentario:'Às vezes some na hora de ajudar a limpar a cozinha no fim do turno.',nova:true},{mes:'2026-12',notas:{epi:5,processos:5,educacao:5,cordialidade:5,equipe:4},comentario:null,nova:true},{mes:'2026-11',notas:{epi:4,processos:4,educacao:5,cordialidade:4,equipe:4},comentario:'Muito educada, sempre de bom humor!',nova:false}]}),minhasAvColLidas:()=>({ok:true}),colegasOcultar:()=>({ok:true})});
 let TV_MODE=false;try{TV_MODE=new URLSearchParams(location.search).has('tv')}catch(e){}
 if(TV_MODE){S.view='tv';iniciarTv();tvPintar(true)}
 else{
@@ -4948,7 +4994,7 @@ if(S.me&&S.view==='home')registrar('abriu');
 render();
 if(S.view==='admin')carregarGestao();
 carregar();
-setTimeout(()=>{carregarCampeoes();if(S.me&&S.view==='home'){carregarChat();carregarForum()}if(S.view==='admin'&&adminPin){carregarChatG();carregarForumG()}},1500);
+setTimeout(()=>{carregarCampeoes();if(S.me&&S.view==='home'){carregarChat();carregarForum();carregarMinhasAv()}if(S.view==='admin'&&adminPin){carregarChatG();carregarForumG()}},1500);
 try{if(new URLSearchParams(location.search).has('gestao')&&S.view!=='admin'){S.view='adminLogin';S.pin='';S.pinErr='';render()}}catch(e){}
 }
 </script>
