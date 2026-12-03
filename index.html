@@ -1323,7 +1323,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261203083328';const APP_NUM='1.45';
+const APP_VERSION='20261203104009';const APP_NUM='1.46';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -2093,16 +2093,30 @@ async function tvVideosPreparar(){
         let r=c?await c.match(u):null;
         if(!r){
           if(TVV.falhou[u]&&Date.now()-TVV.falhou[u]<3*60000)continue;
-          const res=await fetch(u);
+          const res=await fetch(u,{cache:'no-store'});
           if(!res.ok)throw new Error('baixar');
           const blob=await res.blob();
+          /* se o servidor devolveu uma página no lugar do vídeo, não guarda (evita vídeo com erro para sempre) */
+          if(!/^video\//.test(blob.type||'')||blob.size<1000)throw new Error('nao-e-video');
           if(c){try{await c.put(u,new Response(blob,{headers:{'Content-Type':blob.type||'video/mp4'}}))}catch(e){}}
           TVV.prontos[u]=URL.createObjectURL(blob);
-        }else TVV.prontos[u]=URL.createObjectURL(await r.blob());
+        }else{
+          const b=await r.blob();
+          if(!/^video\//.test(b.type||'')||b.size<1000){try{await c.delete(u)}catch(e){}throw new Error('cache-ruim')}
+          TVV.prontos[u]=URL.createObjectURL(b);
+        }
         delete TVV.falhou[u];
       }catch(e){TVV.falhou[u]=Date.now()}
     }
   }finally{TVV.rodando=false}
+}
+/* vídeo que não toca nesta TV: sai do rodízio (some do cardápio) e é baixado de novo depois de alguns minutos */
+async function tvVideoErro(u){
+  if(!u)return;
+  try{URL.revokeObjectURL(TVV.prontos[u])}catch(e){}
+  delete TVV.prontos[u];TVV.falhou[u]=Date.now();
+  try{const c=await caches.open('tv-videos');await c.delete(u)}catch(e){}
+  try{tvPintar(true)}catch(e){}
 }
 function tvAnimHtml(nome,dec){
   return `<div class="tvs anim tvfade" style="--o:-${Math.max(0,dec).toFixed(2)}s">
@@ -2162,7 +2176,7 @@ function tvMidiaHtml(m,b,dec){
   if(m.tipo==='anim')return tvAnimHtml(m.nome,dec);
   const prox=REF[proximaRefeicao(b)];
   const faixa=`<div class="strip">`;
-  if(m.tipo==='video')return `<div class="tvs media vid tvfade"><video class="fg" src="${TVV.prontos[m.url]}" muted autoplay loop playsinline preload="auto"></video>
+  if(m.tipo==='video')return `<div class="tvs media vid tvfade"><video class="fg" src="${TVV.prontos[m.url]}" data-u="${esc(m.url)}" onerror="tvVideoErro(this.dataset.u)" muted autoplay loop playsinline preload="auto"></video>
     ${faixa}<img src="${LOGO_W}" alt="Sodexo">${naturaImg('#FFFFFF')}<span class="t"><span class="hora">${pad2(b.h)}:${pad2(b.m)}</span> · ${esc(prox.nome)} às ${hhmm(prox.ini)}</span></div></div>`;
   const src=m.src;
   return `<div class="tvs media tvfade"><div class="bg" style="background-image:url('${src}')"></div><img class="fg" src="${src}" alt="">
