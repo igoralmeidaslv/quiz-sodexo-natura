@@ -1323,7 +1323,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261202175703';const APP_NUM='1.44';
+const APP_VERSION='20261203083328';const APP_NUM='1.45';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -2430,7 +2430,8 @@ async function enviarVideo(f,lugar){
   }
   await call('salvarMidia',adminPin,'video:'+seg+':'+link,lugar||'standby');
   await carregarCardapio();
-  toast(info.w>info.h?'Vídeo adicionado. Ele está deitado: na TV aparece com faixas em cima e embaixo.':'Vídeo adicionado ao stand-by');
+  const ondeV=lugar==='cardapio'?'aos anúncios do cardápio':'ao stand-by';
+  toast(info.w>info.h?'Vídeo adicionado '+ondeV+'. Ele está deitado: na TV aparece com faixas em cima e embaixo.':'Vídeo adicionado '+ondeV);
 }
 function pratoForm(nome,cat,id){
   const p=id?S.card.pratos.find(x=>x.id===id):pratoDe(nome);
