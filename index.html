@@ -1333,7 +1333,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261207082016';const APP_NUM='1.47';
+const APP_VERSION='20261207083034';const APP_NUM='1.4';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1644,7 +1644,7 @@ function telFmt(t){const d=String(t||'').replace(/\D/g,'').replace(/^55(?=\d{10,
 function msgPin(c){return `Oi, ${String(c.nome).split(' ')[0]}!\n\nSeu PIN do soDEXo (Unidade Natura) é: *${c.pin}*\n\nLink: ${SITE}\n\nGuarde o seu PIN e não passe para ninguém, ele é só seu. Qualquer dúvida, me chama!`}
 function msgGrupo(){
   const q=S.adm?S.adm.quizzes.filter(x=>x.ativo&&x.mes===mesKey()):[];
-  return `Bom dia, equipe!\n\nA partir de agora temos o nosso app *soDEXo* da Unidade Natura!\n\n*Como entrar:*\n1. Abra o link: ${SITE}\n2. Digite o seu PIN de 6 números (vou mandar no seu privado)\n3. No primeiro acesso, leia e aceite o termo de uso\n4. Dica: salve o link na tela inicial do celular para abrir como aplicativo\n\n*Como funciona:*\n• Todo dia (segunda a sexta) a gestão avalia as boas práticas de cada um: EPI, apresentação pessoal, organização, processos e mais\n• No portal você tem um *checklist do dia* para se organizar\n• Toda segunda-feira sai um *quiz* novo (prazo até domingo às 23h59; você não precisa usar o app fora do seu horário de trabalho): quem participa ganha 3 pontos, e os 3 que mais acertarem no seu grupo ganham bônus\n• Cada *treinamento online* concluído no app vale *+1 ponto*\n\n*Os pontos acumulam o ano todo!* No fim do ano, o top 3 de cada categoria recebe o reconhecimento da gestão:\n• Cozinheiros\n• Oficiais de cozinha\n• Oficiais de limpeza\n\nNo portal você acompanha o ranking do mês e o do ano. Cada dia conta!${q.length?`\n\n*Quiz liberado:* ${q[q.length-1].titulo}. Bora participar!`:''}\n\n*Atenção:* o PIN é pessoal. Não passe para ninguém.`;
+  return `Bom dia, equipe!\n\nA partir de agora temos o nosso app *soDEXo* da Unidade Natura!\n\n*Como entrar:*\n1. Abra o link: ${SITE}\n2. Digite o seu PIN de 6 números (vou mandar no seu privado)\n3. No primeiro acesso, leia e aceite o termo de uso\n4. Dica: salve o link na tela inicial do celular para abrir como aplicativo\n\n*Como funciona:*\n• Todo dia (segunda a sexta) a gestão avalia as boas práticas de cada um: EPI, apresentação pessoal, organização, processos e mais\n• No portal você tem um *checklist do dia* para se organizar\n• Toda segunda-feira sai um *quiz* novo (prazo até domingo às 23h59; você não precisa usar o app fora do seu horário de trabalho, e os avisos no celular só saem de segunda a sexta, das 8h às 18h): quem participa ganha 3 pontos, e os 3 que mais acertarem no seu grupo ganham bônus\n• Cada *treinamento online* concluído no app vale *+1 ponto*\n\n*Os pontos acumulam o ano todo!* No fim do ano, o top 3 de cada categoria recebe o reconhecimento da gestão:\n• Cozinheiros\n• Oficiais de cozinha\n• Oficiais de limpeza\n\nNo portal você acompanha o ranking do mês e o do ano. Cada dia conta!${q.length?`\n\n*Quiz liberado:* ${q[q.length-1].titulo}. Bora participar!`:''}\n\n*Atenção:* o PIN é pessoal. Não passe para ninguém.`;
 }
 function aEquipe(){
   const d=S.adm;
@@ -1718,7 +1718,7 @@ function vTermo(){
       ${item('clipboard','Quais dados o app guarda sobre você','Nome, categoria, escala, foto e WhatsApp (se a gestão cadastrar), as avaliações diárias da gestão, suas respostas nos quizzes, treinamentos concluídos, avaliações entre colegas, recados e mensagens do chat.')}
       ${item('eye','Quem vê','Você vê os seus dados. A gestão da unidade vê os dados da equipe. Os colegas veem só o pódio de cada categoria, o destaque do dia e os campeões dos treinamentos.')}
       ${item('target','Para que serve','Acompanhar boas práticas, treinamentos e reconhecer quem se destaca. Os dados não são vendidos nem usados para outros fins.')}
-      ${item('clock','Horário','Você <b>não é obrigado(a)</b> a usar o app fora do seu horário de trabalho.')}
+      ${item('clock','Horário','Você <b>não é obrigado(a)</b> a usar o app fora do seu horário de trabalho. Os avisos no celular só saem de segunda a sexta, das 8h às 18h.')}
       ${item('lock','Seu PIN','É pessoal e intransferível. Não passe para ninguém, nem para colegas.')}
       ${item('message','Dúvidas e seus direitos','Para tirar dúvidas, corrigir ou pedir para apagar seus dados, fale com a gestão da unidade.')}
     </section>
@@ -3257,7 +3257,8 @@ function painelLembretes(){
   return `<div class="panel lemb">
     <div class="lemb-h"><span class="avi">${ic('bell')}</span><div style="flex:1"><b>Lembretes no celular</b><small class="muted">Saem sozinhos, só para quem ainda não respondeu.</small></div></div>
     <div class="seg" style="grid-template-columns:repeat(2,1fr)"><button class="${n===2?'on':''}" data-act="lembDias" data-k="2">A cada 2 dias</button><button class="${n===3?'on':''}" data-act="lembDias" data-k="3">A cada 3 dias</button></div>
-    <ul class="lemb-l"><li>${ic('quiz')}<span><b>Segunda</b> (dia que abre), às 9h: aviso para todos</span></li><li>${ic('bell')}<span><b>A cada ${n} dias</b>, às 9h: lembrete para quem não respondeu (${n===2?'quarta e sexta':'quinta'})</span></li><li>${ic('clock')}<span><b>Domingo</b> (último dia): às 9h e às 18h</span></li></ul>
+    <ul class="lemb-l"><li>${ic('quiz')}<span><b>Segunda</b> (dia que abre), às 9h: aviso para todos</span></li><li>${ic('bell')}<span><b>A cada ${n} dias</b>, às 9h: lembrete para quem não respondeu (${n===2?'quarta e sexta':'quinta e sexta'})</span></li><li>${ic('clock')}<span><b>Sexta</b> (último dia útil), às 9h: último lembrete. Sábado e domingo: nenhum aviso.</span></li></ul>
+    <p class="muted" style="margin:0;font-size:13px">${ic('lock')} Todos os avisos no celular da equipe (quiz, recados, chat e tarefas) só saem de <b>segunda a sexta, das 8h às 18h</b>. Fora disso, a mensagem fica no app e a pessoa vê quando abrir.</p>
     <div class="lemb-s"><span><b class="num">${comAviso}</b> de <b class="num">${ativos.length}</b> com notificações ativadas</span>${ab.length?`<span><b class="num">${pend.length}</b> ainda não responderam · encerra em ${cdHtml(f,'c')}</span>`:'<span>Nenhum quiz aberto agora</span>'}</div>
     ${pend.length?`<details class="pendl"><summary>Ver quem falta (${pend.length})</summary><div class="pendn">${pend.map(c=>`<span class="chip ${push.has(c.id)?'gold':'off'}">${push.has(c.id)?ic('bell'):ic('bellOff')} ${esc(String(c.nome).split(' ')[0])}</span>`).join('')}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Quem está com o sino cortado não ativou as notificações. Para essas pessoas, avise pelo WhatsApp.</p></details>`:''}
     <div class="acts"><button class="btn sm" data-act="avisarQuiz" ${pend.length?'':'disabled'}>${ic('megaphone')} Avisar quem falta agora</button></div></div>`;
