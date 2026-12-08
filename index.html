@@ -1333,7 +1333,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261208171725';const APP_NUM='1.50';
+const APP_VERSION='20261208202708';const APP_NUM='1.6';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1585,7 +1585,7 @@ function cHist(me){
 /* ---------- Telas: gestão ---------- */
 function vAdmin(){
   const grp=grupoDaAba(S.tab);
-  const body=!S.adm?(S.status==='err'?`<div class="notice">Sem conexão com o servidor agora. Você continua logada. ${esc(S.errMsg)} <button class="link" data-act="reloadAdm">Tentar de novo</button></div>`:carregando('Abrindo a gestão…')):S.tab==='chat'?aChat():S.tab==='forum'?aForum():S.tab==='avaliar'?aAvaliar():S.tab==='recados'?aRecados():S.tab==='colegas'?aColegas():S.tab==='tv'?aTv():S.tab==='limpeza'?aLimpeza():S.tab==='cardapio'?aCardapio():S.tab==='ranking'?aRanking():S.tab==='quiz'?aQuiz():S.tab==='base'?(IA_PAUSADA?aTreinos():aBase()):S.tab==='treinos'?aTreinos():S.tab==='escala'?aEscala():S.tab==='acessos'?aAcessos():S.tab==='equipe'?aEquipe():S.tab==='premios'?(PREMIOS_ATIVOS?aPremios():aRanking()):aAjustes();
+  const body=!S.adm?(S.status==='err'?`<div class="notice">Sem conexão com o servidor agora. Você continua logada. ${esc(S.errMsg)} <button class="link" data-act="reloadAdm">Tentar de novo</button></div>`:carregando('Abrindo a gestão…')):S.tab==='chat'?aChat():S.tab==='forum'?aForum():S.tab==='avaliar'?aAvaliar():S.tab==='recados'?aRecados():S.tab==='colegas'?aColegas():S.tab==='tv'?aTv():S.tab==='apresentacao'?aApres():S.tab==='limpeza'?aLimpeza():S.tab==='cardapio'?aCardapio():S.tab==='ranking'?aRanking():S.tab==='quiz'?aQuiz():S.tab==='base'?(IA_PAUSADA?aTreinos():aBase()):S.tab==='treinos'?aTreinos():S.tab==='escala'?aEscala():S.tab==='acessos'?aAcessos():S.tab==='equipe'?aEquipe():S.tab==='premios'?(PREMIOS_ATIVOS?aPremios():aRanking()):aAjustes();
   const quem=S.adm&&S.adm.eu&&S.adm.eu!=='Gestão'?'Gestão · '+String(S.adm.eu).split(' ')[0]:'Gestão · Natura';
   if(S.adm&&(S.tab==='chat'||S.tab==='forum')){const nc=chNaoG(),nf=frPendG();
     return chxTop('Chat',esc(quem),`<div class="chx-seg"><button class="${S.tab==='chat'?'on':''}" data-act="tab" data-k="chat">Conversas${nc?` <span class="ch-badge num">${nc>9?'9+':nc}</span>`:''}</button><button class="${S.tab==='forum'?'on':''}" data-act="tab" data-k="forum">Fórum${nf?` <span class="ch-badge num">${nf>9?'9+':nf}</span>`:''}</button></div>`)+`<main class="wrap wide stack chx-main">${body}</main>`}
@@ -1998,7 +1998,7 @@ document.addEventListener('keydown',e=>{
   if(S.view!=='login'&&S.view!=='adminLogin')return;
   if(/^\d$/.test(e.key))pressKey(e.key);else if(e.key==='Backspace')pressKey('del');
 });
-setInterval(()=>{if(S.view==='tv'||document.visibilityState!=='visible'||$('#modal').innerHTML||S.busy||S.play||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;if(S.view==='home')carregar(true);else if(S.view==='admin'&&adminPin&&!Object.keys(PEND).length&&S.tab!=='avaliar'&&S.tab!=='cardapio')carregarGestao()},60000);
+setInterval(()=>{if(S.view==='tv'||document.visibilityState!=='visible'||$('#modal').innerHTML||S.busy||S.play||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;if(S.view==='home')carregar(true);else if(S.view==='admin'&&adminPin&&!Object.keys(PEND).length&&S.tab!=='avaliar'&&S.tab!=='cardapio'&&S.tab!=='apresentacao')carregarGestao()},60000);
 
 
 /* =====================================================================
@@ -5062,6 +5062,134 @@ function cMinhasAv(me){
 function mesNomeK(k){const [a,m]=String(k).split('-');return (MESES[+m-1]||k)+(a&&+a!==new Date().getFullYear()?' de '+a:'')}
 A.colOcultar=async(d,b)=>{b.disabled=true;try{await call('colegasOcultar',adminPin,+d.id,d.k==='1');toast(d.k==='1'?'Comentário escondido da pessoa avaliada.':'Comentário visível de novo para a pessoa.');await carregarColegasG()}catch(e){toast(msg(e));b.disabled=false}};
 Object.assign(MOCK,{minhasAvCol:()=>({ultimo:3,novas:2,n:3,medias:{epi:4.7,processos:4.3,educacao:5,cordialidade:4.7,equipe:3.7},itens:[{mes:'2026-12',notas:{epi:5,processos:4,educacao:5,cordialidade:5,equipe:3},comentario:'Às vezes some na hora de ajudar a limpar a cozinha no fim do turno.',nova:true},{mes:'2026-12',notas:{epi:5,processos:5,educacao:5,cordialidade:5,equipe:4},comentario:null,nova:true},{mes:'2026-11',notas:{epi:4,processos:4,educacao:5,cordialidade:4,equipe:4},comentario:'Muito educada, sempre de bom humor!',nova:false}]}),minhasAvColLidas:()=>({ok:true}),colegasOcultar:()=>({ok:true})});
+/* =============================== APRESENTAÇÃO: passador da gestão (09/12/2026) ===============================
+   - A apresentação fica em /apresentacao/ (link curto: /a). Quem abre o link só assiste.
+   - Aqui na gestão: passar, voltar, prévia do próximo slide e anotações. A TV segue pelo Supabase (apresentacao_estado). */
+const AP_URL=location.origin+'/apresentacao/',AP_CURTO=location.origin+'/a';
+Object.assign(RPC,{apEstado:['apresentacao_estado',[]],apIr:['apresentacao_ir',['p_pin','p_slide','p_ao_vivo']]});
+const AP={slide:0,aoVivo:false,notas:null,err:'',carregou:false,carregando:false,ini:null,enviando:false,fila:null};
+Object.assign(MOCK,{apEstado:()=>({slide:AP.slide,ao_vivo:AP.aoVivo,em:new Date().toISOString()}),apIr:(p,s,v)=>({slide:s,ao_vivo:v==null?AP.aoVivo:!!v,em:new Date().toISOString()})});
+MENU.find(m=>m[0]==='tv')[3].push(['apresentacao','Apresentação']);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.ap-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.ap-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ap-lbl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ap-lbl b{color:var(--ink);letter-spacing:0;text-transform:none;font-size:15px}
+.ap-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0D1033;border:1px solid var(--line);box-shadow:0 10px 26px rgba(20,24,63,.14)}
+.ap-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.ap-fim{position:absolute;inset:0;display:none;place-items:center;background:#1F2466;color:#EEF0FA;font-weight:800;font-size:18px}
+.ap-frame.fim .ap-fim{display:grid}
+.ap-ctrl{display:flex;gap:10px;align-items:center}
+.ap-b{flex:1;min-height:64px;font-size:18px;border-radius:14px}
+.ap-b .i{width:22px;height:22px}
+.ap-tempo{min-width:72px;text-align:center;font-weight:800;font-size:18px;color:var(--ink);background:var(--sunk);border-radius:12px;padding:10px 8px;border:0;cursor:pointer}
+.ap-notas h3{margin:0 0 8px;font-size:17px}
+.ap-notas p{margin:0;font-size:18px;line-height:1.55}
+.ap-vivo{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ap-vivo input{width:22px;height:22px;margin-top:2px;accent-color:var(--brand)}
+.ap-sit{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--sunk);color:var(--muted)}
+.ap-sit.on{background:rgba(92,192,142,.18);color:#1E7A4C}
+.ap-sit.on::before{content:'';width:8px;height:8px;border-radius:50%;background:#2FA36B}
+.ap-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:10px}
+.ap-it{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:10px;background:var(--sunk);color:var(--ink);font-size:14px;font-weight:600}
+.ap-it .num{font-weight:800;color:var(--muted);min-width:20px}
+.ap-it.on{background:var(--brand);color:var(--brand-ink)}
+.ap-it.on .num{color:inherit}
+@media (max-width:900px){.ap-grid{display:flex;flex-direction:column;gap:10px}.ap-col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.ap-dica{display:none}.ap-ctrl{position:sticky;bottom:10px;z-index:3;background:var(--bg);padding:6px;border-radius:16px;box-shadow:0 6px 20px rgba(20,24,63,.18)}}
+</style>`);
+async function apCarregar(){
+  AP.carregando=true;AP.err='';
+  try{
+    if(!AP.notas){const r=await fetch(AP_URL+'notas.json',{cache:'no-cache'});if(!r.ok)throw new Error('Não encontrei os slides.');AP.notas=await r.json()}
+    try{const e=await call('apEstado');if(e&&typeof e.slide==='number'){AP.slide=Math.min(e.slide,AP.notas.slides.length-1);AP.aoVivo=!!e.ao_vivo}}catch(e){AP.err=msg(e)}
+    AP.carregou=true;
+  }catch(e){AP.err=msg(e)}
+  AP.carregando=false;
+  if(S.view==='admin'&&S.tab==='apresentacao')render();
+}
+function apTempo(){if(!AP.ini)return '00:00';const s=Math.floor((Date.now()-AP.ini)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function aApres(){
+  if(!AP.carregou){
+    if(!AP.carregando)setTimeout(apCarregar,0);
+    return AP.err?`<div class="notice">Não foi possível abrir a apresentação. ${esc(AP.err)} <button class="link" data-act="apRecarregar">Tentar de novo</button></div>`:carregando('Abrindo a apresentação…');
+  }
+  const L=AP.notas.slides,n=L.length,i=AP.slide,s=L[i]||{};
+  return `<div class="toolbar"><h2 style="font-size:22px">Apresentação</h2><div class="grp"><span class="ap-sit ${AP.aoVivo?'on':''}" id="ap-sit">${AP.aoVivo?'TV seguindo o passador':'TV livre'}</span><a class="btn sm alt" href="${esc(AP_URL)}" target="_blank" rel="noopener">${ic('tv')} Abrir a apresentação</a></div></div>
+  <section class="panel stack" style="gap:12px">
+    <div class="urlbox"><code>${esc(AP_CURTO)}</code><button class="btn sm" data-act="apCopiar">${ic('copy')} Copiar link</button></div>
+    <p class="muted" style="margin:0;font-size:14px">Abra esse link na TV ou no notebook e aperte <b>F</b> (ou o botão de tela cheia). Quem abre o link só assiste. Os slides são passados <b>por aqui</b>, pela gestão.</p>
+    <label class="ap-vivo"><input type="checkbox" id="ap-vivo" ${AP.aoVivo?'checked':''}><span><b>A TV segue este passador</b><br><small class="muted">Ligado: a TV mostra o slide que você escolher aqui. Desligado: a TV fica livre e pode ser passada pelo teclado dela.</small></span></label>
+  </section>
+  <section class="ap-grid">
+    <div class="ap-col">
+      <div class="ap-lbl o1">Na tela agora · <b id="ap-num">${i+1} de ${n}</b></div>
+      <div class="ap-frame o1"><iframe id="ap-f1" src="${esc(AP_URL)}?p&s=${i}" title="Slide atual" tabindex="-1" loading="eager"></iframe></div>
+      <div class="ap-ctrl o2">
+        <button class="btn alt ap-b" data-act="apPrev" id="ap-prev" ${i<=0?'disabled':''}>${ic('chevL')} Voltar</button>
+        <button class="ap-tempo num" data-act="apZerar" id="ap-tempo" title="Tempo de apresentação. Toque para zerar.">${apTempo()}</button>
+        <button class="btn ap-b" data-act="apNext" id="ap-next" ${i>=n-1?'disabled':''}>Passar ${ic('chevR')}</button>
+      </div>
+      <p class="muted ap-dica" style="margin:0;font-size:13px">No computador, use as setas do teclado ou o passador de slides. No celular, deslize o dedo sobre o slide.</p>
+    </div>
+    <div class="ap-col">
+      <div class="ap-lbl o5">Próximo slide</div>
+      <div class="ap-frame o6 ${i>=n-1?'fim':''}" id="ap-proxw"><iframe id="ap-f2" src="${esc(AP_URL)}?p&s=${Math.min(i+1,n-1)}" title="Próximo slide" tabindex="-1" loading="eager"></iframe><div class="ap-fim">Fim da apresentação</div></div>
+      <div class="ap-lbl o3" style="margin-top:6px">Anotações do apresentador</div>
+      <div class="panel ap-notas o4"><h3 id="ap-tit">${esc(s.titulo||'')}</h3><p id="ap-nota">${s.nota?esc(s.nota):'<span class="muted">Sem anotações neste slide.</span>'}</p></div>
+    </div>
+  </section>
+  ${AP.err?`<div class="notice">${esc(AP.err)}</div>`:''}
+  <details class="panel"><summary><b>Ir direto para um slide</b></summary><div class="ap-lista">${L.map((x,k)=>`<button class="ap-it ${k===i?'on':''}" data-act="apIr" data-i="${k}"><span class="num">${k+1}</span><span>${esc(x.titulo)}</span></button>`).join('')}</div></details>`;
+}
+function apPintar(){
+  const L=AP.notas.slides,n=L.length,i=AP.slide,s=L[i]||{};
+  const set=(id,f)=>{const el=document.getElementById(id);if(el)f(el)};
+  set('ap-num',el=>el.textContent=(i+1)+' de '+n);
+  set('ap-prev',el=>el.disabled=i<=0);
+  set('ap-next',el=>el.disabled=i>=n-1);
+  set('ap-tit',el=>el.textContent=s.titulo||'');
+  set('ap-nota',el=>el.innerHTML=s.nota?esc(s.nota):'<span class="muted">Sem anotações neste slide.</span>');
+  set('ap-proxw',el=>el.classList.toggle('fim',i>=n-1));
+  set('ap-f1',el=>{try{el.contentWindow.postMessage({slide:i},location.origin)}catch(e){}});
+  set('ap-f2',el=>{try{el.contentWindow.postMessage({slide:Math.min(i+1,n-1)},location.origin)}catch(e){}});
+  set('ap-sit',el=>{el.classList.toggle('on',AP.aoVivo);el.textContent=AP.aoVivo?'TV seguindo o passador':'TV livre'});
+  set('ap-vivo',el=>el.checked=AP.aoVivo);
+  document.querySelectorAll('.ap-it').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+}
+async function apEnviar(){
+  if(AP.enviando){AP.fila=true;return}
+  AP.enviando=true;AP.fila=false;
+  try{const r=await call('apIr',adminPin,AP.slide,AP.aoVivo);if(r)AP.err=''}
+  catch(e){AP.err=msg(e);toast('A TV não recebeu: '+msg(e))}
+  AP.enviando=false;
+  if(AP.fila)apEnviar();
+}
+function apGo(i){
+  if(!AP.notas)return;
+  const n=AP.notas.slides.length;i=Math.max(0,Math.min(n-1,i|0));
+  if(!AP.ini)AP.ini=Date.now();
+  AP.slide=i;AP.aoVivo=true;apPintar();apEnviar();
+}
+Object.assign(A,{
+  apNext:()=>apGo(AP.slide+1),
+  apPrev:()=>apGo(AP.slide-1),
+  apIr:d=>{apGo(+d.i);const det=document.querySelector('.ap-lista');if(det&&det.closest('details'))det.closest('details').open=false},
+  apZerar:()=>{AP.ini=null;const el=document.getElementById('ap-tempo');if(el)el.textContent='00:00';toast('Tempo zerado')},
+  apCopiar:async()=>{try{await navigator.clipboard.writeText(AP_CURTO);toast('Link copiado!')}catch(e){toast('Segure o link para copiar.')}},
+  apRecarregar:()=>{AP.carregou=false;AP.err='';render()}
+});
+{const _tabAp=A.tab;A.tab=d=>{if(d&&d.k==='apresentacao'&&AP.carregou){AP.carregou=false}_tabAp(d)}}
+document.addEventListener('change',e=>{if(e.target.id==='ap-vivo'){AP.aoVivo=e.target.checked;apPintar();apEnviar()}});
+document.addEventListener('keydown',e=>{
+  if(S.view!=='admin'||S.tab!=='apresentacao'||!AP.carregou)return;
+  if($('#modal').innerHTML||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();apGo(AP.slide+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();apGo(AP.slide-1)}
+});
+{let tx=null,ty=null;
+  document.addEventListener('touchstart',e=>{const f=e.target.closest&&e.target.closest('.ap-frame');if(!f){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))apGo(AP.slide+(dx<0?1:-1))},{passive:true});}
+setInterval(()=>{if(S.view==='admin'&&S.tab==='apresentacao'){const el=document.getElementById('ap-tempo');if(el)el.textContent=apTempo()}},1000);
 let TV_MODE=false;try{TV_MODE=new URLSearchParams(location.search).has('tv')}catch(e){}
 if(TV_MODE){S.view='tv';iniciarTv();tvPintar(true)}
 else{

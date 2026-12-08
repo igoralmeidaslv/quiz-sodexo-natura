@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F2466">
+<title>soDEXo · Apresentação do sistema</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#283897;
+  --deep:#1F2466;
+  --ink:#2A295C;
+  --muted:#5B6285;
+  --red:#DA2020;
+  --bg:#F2F4FA;
+  --card:#FBFCFF;
+  --line:#D9DDEC;
+  --soft:#E4E8F8;
+  --light:#EEF0FA;
+  --lmuted:#B9C0E6;
+  --gold:#F5C542;
+  --head:'Nunito', Verdana, sans-serif;
+  --text:'Nunito Sans', Arial, sans-serif;
+}
+body{font-family:var(--text);color:var(--ink)}
+section{counter-increment:page;background:var(--bg);color:var(--ink);font-family:var(--text);padding:128px 128px 160px;display:flex;flex-direction:column;box-sizing:border-box}
+section.dark{background:var(--deep);color:var(--light)}
+section.navy{background:var(--navy);color:var(--light)}
+h1,h2,h3{font-family:var(--head);margin:0}
+h2{font-size:64px;font-weight:800;line-height:1.08;color:var(--ink)}
+h3{font-size:36px;font-weight:800;line-height:1.15;color:var(--ink)}
+.dark h2,.navy h2,.dark h3,.navy h3{color:var(--light)}
+p{margin:0}
+.eyebrow{font-family:var(--head);font-size:24px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:20px}
+.dark .eyebrow,.navy .eyebrow{color:#FF7A70}
+.lead{font-size:32px;line-height:1.4;color:var(--muted)}
+.dark .lead,.navy .lead{color:var(--lmuted)}
+.body{font-size:28px;line-height:1.4;color:var(--muted)}
+.dark .body,.navy .body{color:var(--lmuted)}
+.red{color:var(--red)}
+.dark .red,.navy .red{color:#FF7A70}
+
+/* rodapé */
+.foot{position:absolute;left:128px;bottom:56px;width:1664px;display:flex;align-items:center;gap:24px}
+.foot img{width:110px;height:37px;object-fit:contain}
+.foot .ft{font-size:24px;font-weight:700;color:var(--muted);flex:1}
+.foot .pg{font-size:24px;font-weight:800;color:var(--navy)}
+
+.dark .foot .ft,.navy .foot .ft{color:var(--lmuted)}
+.dark .foot .pg,.navy .foot .pg{color:var(--light)}
+
+/* moldura de celular */
+.phone{background:#14183F;border-radius:52px;padding:12px;box-shadow:0 30px 60px rgba(20,24,63,.28)}
+.phone img{width:316px;height:684px;border-radius:40px;object-fit:cover;display:block}
+.phone.sm img{width:282px;height:610px;border-radius:36px}
+
+/* moldura de navegador */
+.browser{background:var(--card);border-radius:20px;border:2px solid var(--line);overflow:hidden;box-shadow:0 24px 50px rgba(20,24,63,.16)}
+.bar{display:flex;gap:10px;align-items:center;padding:14px 18px;background:#E7EAF4}
+.dot{width:14px;height:14px;border-radius:7px;background:#C3C8DE}
+.dot.r{background:#F0786E}
+.dot.y{background:#F5C542}
+.dot.g{background:#5CC08E}
+.browser img{display:block;object-fit:cover}
+
+/* cards e listas de destaque */
+.feat{display:flex;gap:22px;align-items:flex-start}
+.feat x-icon{width:44px;height:44px;color:var(--navy);flex:none}
+.dark .feat x-icon,.navy .feat x-icon{color:#FF7A70}
+.feat h3{font-size:30px;margin-bottom:6px}
+.feat p{font-size:26px;line-height:1.38;color:var(--muted)}
+.dark .feat p,.navy .feat p{color:var(--lmuted)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:36px}
+.dark .card,.navy .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.pill{font-family:var(--head);font-size:24px;font-weight:800;padding:8px 20px;border-radius:999px;background:var(--soft);color:var(--navy);align-self:flex-start}
+.big{font-family:var(--head);font-weight:900;font-size:120px;line-height:1;color:var(--navy)}
+.dark .big,.navy .big{color:var(--light)}
+
+/* chegada */
+.up{animation:sobe .7s cubic-bezier(.22,.8,.24,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.fade{animation:surge .9s ease both;animation-delay:calc(var(--i,0) * 110ms)}
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+
+html,body{margin:0;height:100%;background:#0D1033;overflow:hidden;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#F2F4FA}
+#stage>section{display:none;position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section.on{display:flex}
+x-icon{display:inline-block;width:44px;height:44px;flex:none}
+x-icon svg{width:100%;height:100%;display:block}
+body.np #stage *{animation:none!important}
+body.idle{cursor:none}
+#ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(13,16,51,.82);backdrop-filter:blur(8px);color:#EEF0FA;font:700 15px/1 'Nunito Sans',Arial,sans-serif;transition:opacity .4s;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+body.idle #ui{opacity:0;pointer-events:none}
+#ui button{all:unset;cursor:pointer;display:grid;place-items:center;width:42px;height:42px;border-radius:999px}
+#ui button:hover,#ui button:focus-visible{background:rgba(255,255,255,.14)}
+#ui svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cnt{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#live{display:none;align-items:center;gap:6px;padding:0 12px;height:30px;border-radius:999px;background:rgba(92,192,142,.18);color:#9BE3BE;font-size:13px}
+#live::before{content:'';width:8px;height:8px;border-radius:50%;background:#5CC08E}
+body.aovivo #live{display:flex}
+body.np #ui{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<div style="position:absolute;left:1280px;top:0px;width:640px;height:1080px;background:#283897;opacity:.55"></div>
+<div class="fade" style="position:absolute;left:1340px;top:150px;--i:3"><div class="phone"><img src="/apresentacao/img/986a27bf973d8a3de153861a56d69918.jpg" alt="Tela inicial do app soDEXo no celular de um colaborador"></div></div>
+<div class="up" style="display:flex;align-items:center;gap:28px;--i:0">
+<img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Logo Sodexo" style="width:220px;height:74px;object-fit:contain">
+<div style="width:2px;height:64px;background:rgba(255,255,255,.35)"></div>
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#B9C0E6">UNIDADE NATURA</p>
+</div>
+<div style="flex:1"></div>
+<h1 class="up" style="font-size:200px;font-weight:900;line-height:1;letter-spacing:-4px;color:#EEF0FA;--i:1">so<span style="color:#FF5A4E">DEX</span>o</h1>
+<p class="up" style="font-family:'Nunito',Verdana,sans-serif;font-size:44px;font-weight:800;color:#EEF0FA;margin-top:24px;--i:2">Engajamento e desenvolvimento dos colaboradores</p>
+<p class="up lead" style="margin-top:16px;width:1060px;--i:3">Apresentação de uma iniciativa piloto da unidade: funcionalidades, objetivos e benefícios para a equipe.</p>
+<div style="flex:1"></div>
+<div class="up" style="--i:4;display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:24px;font-weight:800;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.1);color:#EEF0FA">Iniciativa interna · Não é um sistema oficial Sodexo</p>
+<p class="body" style="font-size:26px">Gerência Regional Norte · Dezembro de 2026</p>
+</div>
+
+</section>
+<section id="aviso">
+<p class="eyebrow up">Antes de começar</p>
+<h2 class="up" style="--i:1;width:1400px">Uma iniciativa piloto, criada dentro da unidade</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="card up" style="--i:2;display:flex;gap:24px"><x-icon name="Home" style="width:52px;height:52px;color:#283897;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></x-icon><div><h3>Iniciativa local</h3><p class="body" style="margin-top:8px">Desenvolvida para apoiar a gestão da unidade Natura no dia a dia com a equipe.</p></div></div>
+<div class="card up" style="--i:3;display:flex;gap:24px"><x-icon name="Warning" style="width:52px;height:52px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></x-icon><div><h3>Não é um sistema oficial</h3><p class="body" style="margin-top:8px">Não é uma ferramenta oficial Sodexo nem Natura, e não substitui sistemas ou processos corporativos.</p></div></div>
+<div class="card up" style="--i:4;display:flex;gap:24px"><x-icon name="Settings" style="width:52px;height:52px;color:#283897;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></x-icon><div><h3>Em fase de testes</h3><p class="body" style="margin-top:8px">Em uso pela equipe da unidade e ajustada continuamente com o retorno de todos.</p></div></div>
+<div class="card up" style="--i:5;display:flex;gap:24px"><x-icon name="Verified" style="width:52px;height:52px;color:#283897;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Ampliação só com aval</h3><p class="body" style="margin-top:8px">Qualquer uso fora da unidade depende de avaliação e autorização da gerência e das áreas responsáveis.</p></div></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">2</p></div>
+
+</section>
+<section id="agenda">
+<p class="eyebrow up">Roteiro</p>
+<h2 class="up" style="--i:1">O que vamos ver</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+<div class="card up" style="--i:2"><p class="big" style="font-size:64px;color:#DA2020">01</p><h3 style="margin-top:18px">Contexto</h3><p class="body" style="font-size:26px;margin-top:8px">A unidade e o desafio</p></div>
+<div class="card up" style="--i:3"><p class="big" style="font-size:64px;color:#DA2020">02</p><h3 style="margin-top:18px">Objetivo</h3><p class="body" style="font-size:26px;margin-top:8px">Para que a iniciativa existe</p></div>
+<div class="card up" style="--i:4"><p class="big" style="font-size:64px;color:#DA2020">03</p><h3 style="margin-top:18px">Colaborador</h3><p class="body" style="font-size:26px;margin-top:8px">O app no celular</p></div>
+<div class="card up" style="--i:5"><p class="big" style="font-size:64px;color:#DA2020">04</p><h3 style="margin-top:18px">Gestão</h3><p class="body" style="font-size:26px;margin-top:8px">O painel da unidade</p></div>
+<div class="card up" style="--i:6"><p class="big" style="font-size:64px;color:#DA2020">05</p><h3 style="margin-top:18px">Engajamento</h3><p class="body" style="font-size:26px;margin-top:8px">Benefícios e indicadores</p></div>
+<div class="card up" style="--i:7"><p class="big" style="font-size:64px;color:#DA2020">06</p><h3 style="margin-top:18px">Como funciona</h3><p class="body" style="font-size:26px;margin-top:8px">Construção e estrutura</p></div>
+<div class="card up" style="--i:8"><p class="big" style="font-size:64px;color:#DA2020">07</p><h3 style="margin-top:18px">Cuidados</h3><p class="body" style="font-size:26px;margin-top:8px">Dados e uso responsável</p></div>
+<div class="card up" style="--i:9"><p class="big" style="font-size:64px;color:#DA2020">08</p><h3 style="margin-top:18px">Próximos passos</h3><p class="body" style="font-size:26px;margin-top:8px">O que propomos</p></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">3</p></div>
+
+</section>
+<section id="contexto">
+<p class="eyebrow up">01 · Contexto</p>
+<h2 class="up" style="--i:1;width:1300px">Uma equipe Sodexo dentro da Natura, em turnos diferentes</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div class="card up" style="--i:2;display:flex;flex-direction:column;gap:14px"><x-icon name="Home" style="width:52px;height:52px;color:#283897"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></x-icon><h3>Restaurante da unidade</h3><p class="body">Almoço, janta e ceia servidos todos os dias para os colaboradores da Natura.</p></div>
+<div class="card up" style="--i:3;display:flex;flex-direction:column;gap:14px"><x-icon name="Users" style="width:52px;height:52px;color:#283897"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><h3>Três categorias</h3><p class="body">Cozinheiros, oficiais de cozinha e oficiais de limpeza, cada um com suas próprias práticas.</p></div>
+<div class="card up" style="--i:4;display:flex;flex-direction:column;gap:14px"><x-icon name="Clock" style="width:52px;height:52px;color:#283897"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><h3>Duas escalas</h3><p class="body">Parte da equipe trabalha 12x36 e parte 5x2. Quase nunca estão todos juntos.</p></div>
+</div>
+<div class="up card" style="--i:5;margin-top:28px;display:flex;align-items:center;gap:28px;padding:28px 36px;background:#E4E8F8;border-color:#E4E8F8">
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:800;color:#283897">Gestão da unidade</p>
+<p class="body" style="font-size:28px">Ianne Tamara, Gerente da Unidade · Jessyca Almeida, Gerente Adjunta</p>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">4</p></div>
+
+</section>
+<section id="desafio" class="dark">
+<p class="eyebrow up">O desafio</p>
+<h2 class="up" style="--i:1;width:1400px">Como engajar, treinar e reconhecer uma equipe que nunca está toda junta?</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 64px">
+<div class="feat up" style="--i:2"><x-icon name="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon><div><h3>Comunicação espalhada</h3><p>Recados, avisos e escalas circulando em grupos e papéis, sem um lugar oficial da equipe.</p></div></div>
+<div class="feat up" style="--i:3"><x-icon name="GraduationCap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></x-icon><div><h3>Treinamento contínuo</h3><p>DDS, boas práticas e segurança precisam chegar a todos os turnos, com registro de quem fez.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Reconhecimento justo</h3><p>Critérios claros e iguais para todos, inclusive para quem trabalha 12x36.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></x-icon><div><h3>Acompanhamento diário</h3><p>A gestão precisa ver, dia a dia, onde cada pessoa vai bem e onde precisa melhorar.</p></div></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">5</p></div>
+
+</section>
+<section id="nome" class="navy" data-transition="fade">
+<div style="display:flex;align-items:center;gap:96px;flex:1">
+<img class="fade" src="/apresentacao/img/a2d993bd7248d875099d0469cca95b61.png" alt="Ícone do app soDEXo" style="width:400px;height:400px;border-radius:88px;object-fit:contain;box-shadow:0 30px 60px rgba(10,14,50,.4)">
+<div style="flex:1;display:flex;flex-direction:column">
+<p class="eyebrow up">O nome</p>
+<h2 class="up" style="--i:1;font-size:120px;font-weight:900;letter-spacing:-2px">so<span style="color:#FF8A80">DEX</span>o</h2>
+<p class="up" style="--i:2;font-family:'Nunito',Verdana,sans-serif;font-size:44px;font-weight:800;margin-top:28px">Sodexo + DEX</p>
+<p class="up lead" style="--i:3;margin-top:16px">DEX é <b style="color:#EEF0FA">Digital Employee Experience</b>: a experiência digital do colaborador. Tudo o que a pessoa vive no trabalho, organizado num app simples.</p>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">6</p></div>
+
+</section>
+<section id="objetivo">
+<p class="eyebrow up">02 · Objetivo</p>
+<h2 class="up" style="--i:1;width:1400px">Um único lugar para reconhecer, desenvolver e comunicar</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div class="card up" style="--i:2;display:flex;flex-direction:column;gap:16px;border-top:8px solid #DA2020"><x-icon name="Star" style="width:56px;height:56px;color:#DA2020"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><h3 style="font-size:44px">Reconhecer</h3><p class="body">Avaliação diária, ranking por categoria, destaque do dia e reconhecimento no fim do ano.</p></div>
+<div class="card up" style="--i:3;display:flex;flex-direction:column;gap:16px;border-top:8px solid #283897"><x-icon name="GraduationCap" style="width:56px;height:56px;color:#283897"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></x-icon><h3 style="font-size:44px">Desenvolver</h3><p class="body">Treinamentos em vídeo, quiz semanal e feedback individual de cada colaborador.</p></div>
+<div class="card up" style="--i:4;display:flex;flex-direction:column;gap:16px;border-top:8px solid #2A295C"><x-icon name="Chat" style="width:56px;height:56px;color:#2A295C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon><h3 style="font-size:44px">Comunicar</h3><p class="body">Recados privados, chat com a gestão, escala, cardápio e TV do refeitório.</p></div>
+</div>
+<p class="up lead" style="--i:5;margin-top:36px">No celular da equipe, no computador da gestão e na TV do refeitório.</p>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">7</p></div>
+
+</section>
+<section id="div-equipe" class="dark" data-transition="fade">
+<div style="position:absolute;left:1000px;top:120px;transform:rotate(-6deg)" class="fade"><div class="phone sm"><img src="/apresentacao/img/1805d5341809c57eea2ab832205e7910.jpg" alt="Tela do quiz semanal"></div></div>
+<div style="position:absolute;left:1380px;top:200px;transform:rotate(5deg)" class="fade"><div class="phone sm"><img src="/apresentacao/img/513f701d88299a6c9b6400e06d8191c2.jpg" alt="Tela do ranking"></div></div>
+<div style="display:flex;flex-direction:column;justify-content:center;flex:1;width:800px">
+<p class="eyebrow up">03 · Visão da equipe</p>
+<h2 class="up" style="--i:1;font-size:88px">O app no bolso de cada colaborador</h2>
+<p class="up lead" style="--i:2;margin-top:32px">Entra com um PIN de 4 números. Funciona como app instalado no celular, com avisos na tela.</p>
+</div>
+<div class="foot"><img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">8</p></div>
+
+</section>
+<section id="eq-hoje">
+<div style="display:flex;gap:72px;flex:1;align-items:center">
+<div style="display:flex;gap:36px">
+<div class="phone fade"><img src="/apresentacao/img/986a27bf973d8a3de153861a56d69918.jpg" alt="Tela Hoje: campeões dos treinamentos, avaliar colegas e recado da gestão"></div>
+<div class="phone fade" style="--i:2"><img src="/apresentacao/img/97502456627bd459399baac6d33f5248.jpg" alt="Tela Hoje: pontos do ano, desempenho do mês e checklist"></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div><p class="eyebrow up">Visão da equipe</p><h2 class="up" style="--i:1">Hoje: tudo o que importa ao abrir o app</h2></div>
+<div class="feat up" style="--i:2"><x-icon name="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><div><h3>Recados privados da gestão</h3><p>Por que perdeu pontos ou por que está indo bem. Só a própria pessoa vê.</p></div></div>
+<div class="feat up" style="--i:3"><x-icon name="Chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon><div><h3>Pontos e posição no ano</h3><p>O total acumulado em 2026 e o lugar no ranking da categoria.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></x-icon><div><h3>Meu desempenho</h3><p>Feedback automático: pontos fortes, pontos de atenção e como subir.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></x-icon><div><h3>Checklist do dia</h3><p>Os itens que a gestão avalia, para a pessoa se organizar.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">9</p></div>
+
+</section>
+<section id="eq-quiz">
+<div style="display:flex;gap:72px;flex:1;align-items:center">
+<div style="display:flex;gap:36px">
+<div class="phone fade"><img src="/apresentacao/img/1805d5341809c57eea2ab832205e7910.jpg" alt="Tela do quiz com contagem regressiva"></div>
+<div class="phone fade" style="--i:2"><img src="/apresentacao/img/e33e6997a2e82a21c13cc66f247ba973.jpg" alt="Tela de treinamentos em vídeo"></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div><p class="eyebrow up">Visão da equipe</p><h2 class="up" style="--i:1">Quiz semanal e treinamentos</h2></div>
+<div class="feat up" style="--i:2"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><div><h3>Quiz toda semana</h3><p>Abre na segunda à meia-noite e fecha no domingo às 23h59, com contagem regressiva.</p></div></div>
+<div class="feat up" style="--i:3"><x-icon name="Lightning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></x-icon><div><h3>Lembrete no celular</h3><p>Quem ainda não respondeu recebe aviso. Depois, vê a correção explicada.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></x-icon><div><h3>Treinamentos em vídeo</h3><p>DDS, boas práticas e segurança, com resumo e materiais de apoio.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="GraduationCap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></x-icon><div><h3>+1 ponto por treinamento</h3><p>Cada treinamento concluído soma no ranking do ano.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">10</p></div>
+
+</section>
+<section id="eq-ranking">
+<div style="display:flex;gap:72px;flex:1;align-items:center">
+<div style="display:flex;gap:36px">
+<div class="phone fade"><img src="/apresentacao/img/10c113f5325159082f763ae35b1378fe.jpg" alt="Tela do ranking: pódio da categoria e a posição da própria pessoa"></div>
+<div class="phone fade" style="--i:2"><img src="/apresentacao/img/be067bd9bfb8e1b90b779527a9529996.jpg" alt="Tela da escala de horários"></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div><p class="eyebrow up">Visão da equipe</p><h2 class="up" style="--i:1">Ranking, escala e conversa com a gestão</h2></div>
+<div class="feat up" style="--i:2"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Pódio por categoria</h3><p>Cada pessoa vê o pódio e a própria posição. Os pontos acumulam o ano todo.</p></div></div>
+<div class="feat up" style="--i:3"><x-icon name="Verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Destaque do dia</h3><p>Um por categoria, visto por toda a equipe, valendo +3 pontos.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><div><h3>Escala e férias</h3><p>Horário da semana e quadro de férias sempre à mão.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><div><h3>Avaliação entre colegas e chat</h3><p>Avalia colegas e a gestão de forma anônima e conversa pelo chat.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">11</p></div>
+
+</section>
+<section id="div-gestao" class="dark" data-transition="fade">
+<div class="fade" style="position:absolute;left:820px;top:200px;width:972px"><div class="browser" style="border-color:rgba(255,255,255,.15)"><div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><img src="/apresentacao/img/1a651f4a410b66c43294752938124846.jpg" alt="Painel da gestão, tela Avaliar" style="width:972px;height:547px"></div></div>
+<div style="display:flex;flex-direction:column;justify-content:center;flex:1;width:620px">
+<p class="eyebrow up">04 · Visão da gestão</p>
+<h2 class="up" style="--i:1;font-size:88px">O painel das gestoras</h2>
+<p class="up lead" style="--i:2;margin-top:32px">Cada gestora entra com seu próprio PIN de 6 números, no computador ou no celular.</p>
+</div>
+<div class="foot"><img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">12</p></div>
+
+</section>
+<section id="ge-diaadia">
+<p class="eyebrow up">Visão da gestão · Dia a dia</p>
+<h2 class="up" style="--i:1">Avaliar, orientar e acompanhar</h2>
+<div style="display:flex;gap:56px;margin-top:36px;align-items:flex-start">
+<div class="browser fade" style="--i:2"><div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><img src="/apresentacao/img/1a651f4a410b66c43294752938124846.jpg" alt="Tela Avaliar com itens por colaborador" style="width:960px;height:540px"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:26px">
+<div class="feat up" style="--i:3"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></x-icon><div><h3>Avaliação diária</h3><p>Itens próprios de cada função. “Tudo certo” em um toque.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Destaque do dia</h3><p>O sistema sugere, a gestão confirma.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><div><h3>Recados privados</h3><p>Orientação individual, com aviso no celular.</p></div></div>
+<div class="feat up" style="--i:6"><x-icon name="Tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></x-icon><div><h3>Limpeza</h3><p>Tarefas com checklist e imagem da escala.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">13</p></div>
+
+</section>
+<section id="ge-equipe">
+<p class="eyebrow up">Visão da gestão · Equipe</p>
+<h2 class="up" style="--i:1">Pessoas, escalas e engajamento</h2>
+<div style="display:flex;gap:56px;margin-top:36px;align-items:flex-start">
+<div class="browser fade" style="--i:2"><div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><img src="/apresentacao/img/8ad6e75870d41a0429cf02de3a494027.jpg" alt="Tela Acessos com gráficos de uso" style="width:960px;height:540px"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:26px">
+<div class="feat up" style="--i:3"><x-icon name="Key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></x-icon><div><h3>Pessoas e PINs</h3><p>Cadastro da equipe e envio do PIN pelo WhatsApp.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><div><h3>Escala e férias</h3><p>12x36 e 5x2, com imagem pronta para o mural.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></x-icon><div><h3>Acessos</h3><p>Quem está online, horários de pico e engajamento.</p></div></div>
+<div class="feat up" style="--i:6"><x-icon name="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon><div><h3>Chat e fórum</h3><p>Conversas, grupos por setor e dúvidas.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">14</p></div>
+
+</section>
+<section id="ge-treinos">
+<p class="eyebrow up">Visão da gestão · Treinamentos</p>
+<h2 class="up" style="--i:1">Treinamentos e quiz semanal</h2>
+<div style="display:flex;gap:56px;margin-top:36px;align-items:flex-start">
+<div class="browser fade" style="--i:2"><div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><img src="/apresentacao/img/4a68fc4bc8b33ae537ed679a22b4ea85.jpg" alt="Tela Treinamentos com aviso de IA pausada e campeões do mês" style="width:960px;height:540px"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:26px">
+<div class="feat up" style="--i:3"><x-icon name="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></x-icon><div><h3>Vídeo e resumo</h3><p>A gestão sobe o vídeo e escreve o resumo e os pontos-chave.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></x-icon><div><h3>Materiais de apoio</h3><p>PDF, imagem ou link junto de cada treinamento.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><div><h3>Quiz semanal</h3><p>Abre na segunda e fecha no domingo. A gestão vê quem falta.</p></div></div>
+<div class="feat up" style="--i:6"><x-icon name="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon><div><h3>Erros mais comuns</h3><p>Mostra o que a equipe mais erra, para reforçar.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">15</p></div>
+
+</section>
+<section id="ge-ranking">
+<p class="eyebrow up">Visão da gestão · Ranking</p>
+<h2 class="up" style="--i:1">Ranking e reconhecimento por categoria</h2>
+<div style="display:flex;gap:56px;margin-top:36px;align-items:flex-start">
+<div class="browser fade" style="--i:2"><div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div><img src="/apresentacao/img/dd2305c5e824e59b2cbdf93acb8de815.jpg" alt="Tela Ranking com pódio por categoria" style="width:960px;height:540px"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:26px">
+<div class="feat up" style="--i:3"><x-icon name="Chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon><div><h3>Do mês e do ano</h3><p>Os pontos acumulam de janeiro a dezembro, sem zerar.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Pódio por categoria</h3><p>1º, 2º e 3º de cada categoria, reconhecidos pela gestão.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Justo para o 12x36</h3><p>A avaliação diária de quem é 12x36 vale em dobro.</p></div></div>
+<div class="feat up" style="--i:6"><x-icon name="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><div><h3>Privacidade</h3><p>A equipe vê só o pódio e a própria posição. A gestão vê tudo.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">16</p></div>
+
+</section>
+<section id="ge-tv">
+<div style="display:flex;gap:88px;flex:1;align-items:center">
+<div class="fade" style="background:#14183F;border-radius:28px;padding:16px;box-shadow:0 30px 60px rgba(20,24,63,.28)"><img src="/apresentacao/img/7b59350b1b08d45064768dd24c9a388a.jpg" alt="TV vertical do refeitório com o logo Sodexo e os horários das refeições" style="width:396px;height:704px;border-radius:14px;object-fit:cover;display:block"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div><p class="eyebrow up">Visão da gestão · TV</p><h2 class="up" style="--i:1">A TV vertical do refeitório</h2></div>
+<div class="feat up" style="--i:2"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><div><h3>Cardápio no horário certo</h3><p>Almoço das 10h às 13h, janta das 17h30 às 20h30 e ceia da 0h às 2h30. A TV troca sozinha.</p></div></div>
+<div class="feat up" style="--i:3"><x-icon name="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></x-icon><div><h3>Anúncios e vídeos</h3><p>Prato do dia, promoções e vídeos entre as telas do cardápio.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></x-icon><div><h3>Feita para internet ruim</h3><p>Abre já na vertical e guarda os vídeos no aparelho.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="PaperPlane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></x-icon><div><h3>Cardápio em imagem</h3><p>Pronto para baixar e mandar no WhatsApp.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">17</p></div>
+
+</section>
+<section id="mapa">
+<p class="eyebrow up">Visão geral</p>
+<h2 class="up" style="--i:1">Seis módulos no painel da gestão</h2>
+<div style="flex:1;min-height:36px"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div class="card up" style="--i:2;display:flex;gap:22px;padding:30px"><x-icon name="Chat" style="width:48px;height:48px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon><div><h3>Chat</h3><p class="body" style="font-size:26px;margin-top:6px">Conversas · Fórum de dúvidas</p></div></div>
+<div class="card up" style="--i:3;display:flex;gap:22px;padding:30px"><x-icon name="Check" style="width:48px;height:48px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></x-icon><div><h3>Dia a dia</h3><p class="body" style="font-size:26px;margin-top:6px">Avaliar · Recados · Colegas avaliam · Limpeza</p></div></div>
+<div class="card up" style="--i:4;display:flex;gap:22px;padding:30px"><x-icon name="Users" style="width:48px;height:48px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><div><h3>Equipe</h3><p class="body" style="font-size:26px;margin-top:6px">Pessoas e PINs · Escala e férias · Acessos</p></div></div>
+<div class="card up" style="--i:5;display:flex;gap:22px;padding:30px"><x-icon name="GraduationCap" style="width:48px;height:48px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></x-icon><div><h3>Treinamentos</h3><p class="body" style="font-size:26px;margin-top:6px">Treinamentos · Quizzes</p></div></div>
+<div class="card up" style="--i:6;display:flex;gap:22px;padding:30px"><x-icon name="Star" style="width:48px;height:48px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Ranking</h3><p class="body" style="font-size:26px;margin-top:6px">Ranking por categoria</p></div></div>
+<div class="card up" style="--i:7;display:flex;gap:22px;padding:30px"><x-icon name="Play" style="width:48px;height:48px;color:#DA2020;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></x-icon><div><h3>TV</h3><p class="body" style="font-size:26px;margin-top:6px">Cardápio · Anúncios e vídeos</p></div></div>
+</div>
+<div class="card up" style="--i:8;margin-top:24px;background:#283897;border-color:#283897;display:flex;align-items:center;gap:32px;padding:30px 36px">
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:800;color:#EEF0FA;flex:none">App da equipe</p>
+<p style="font-size:28px;color:#D3DAFF">Hoje · Tarefas (limpeza) · Treinamentos · Quiz · Ranking · Escala · Chat</p>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">18</p></div>
+
+</section>
+<section id="pontos">
+<p class="eyebrow up">Regras</p>
+<h2 class="up" style="--i:1">Como se ganha pontos</h2>
+<div style="display:flex;gap:56px;margin-top:40px;flex:1;align-items:flex-start">
+<table class="up" style="--i:2;width:1040px;font-size:28px;color:#2A295C">
+<tr><th style="width:72%">O que a pessoa faz</th><th style="width:28%;text-align:right">Pontos</th></tr>
+<tr><td>Cumpre os itens da avaliação diária</td><td style="text-align:right">por item cumprido</td></tr>
+<tr><td>Trabalha em escala 12x36</td><td style="text-align:right">avaliação em dobro</td></tr>
+<tr><td>Responde o quiz da semana</td><td style="text-align:right">+3</td></tr>
+<tr><td>Fica entre os 3 que mais acertaram no grupo</td><td style="text-align:right">+5 · +3 · +1</td></tr>
+<tr><td>É o destaque do dia da categoria</td><td style="text-align:right">+3</td></tr>
+<tr><td>Conclui um treinamento</td><td style="text-align:right">+1</td></tr>
+<tr><td>Avalia colegas e a gestão</td><td style="text-align:right">não vale pontos</td></tr>
+</table>
+<div class="card up" style="--i:3;flex:1;background:#1F2466;border-color:#1F2466;display:flex;flex-direction:column;gap:20px">
+<x-icon name="Star" style="width:56px;height:56px;color:#F5C542"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon>
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:44px;font-weight:900;line-height:1.1;color:#EEF0FA">Acumula o ano todo</p>
+<p style="font-size:28px;line-height:1.4;color:#B9C0E6">No fim do ano, o 1º, 2º e 3º de cada categoria recebem o reconhecimento da gestão.</p>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">19</p></div>
+
+</section>
+<section id="engajamento" class="dark" data-transition="fade">
+<p class="eyebrow up">05 · Engajamento</p>
+<h2 class="up" style="--i:1">Como o app engaja a equipe</h2>
+<div style="flex:1;min-height:24px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div class="card up" style="padding:28px;--i:2"><div class="feat"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Reconhecimento visível</h3><p>Destaque do dia e campeões aparecem para toda a equipe.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:3"><div class="feat"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></x-icon><div><h3>Metas claras</h3><p>Cada pessoa sabe o que é avaliado e acompanha seus pontos.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:4"><div class="feat"><x-icon name="Chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon><div><h3>Competição saudável</h3><p>Ranking por categoria, com critérios iguais para todas as escalas.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:5"><div class="feat"><x-icon name="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></x-icon><div><h3>Feedback contínuo</h3><p>Recados individuais e um resumo automático do desempenho.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:6"><div class="feat"><x-icon name="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon><div><h3>Voz do colaborador</h3><p>Avalia colegas e a gestão e envia sugestões.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:7"><div class="feat"><x-icon name="GraduationCap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></x-icon><div><h3>Aprendizado no turno</h3><p>Treinamentos curtos e quiz semanal no próprio celular.</p></div></div></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">20</p></div>
+
+</section>
+<section id="importancia">
+<p class="eyebrow up">Benefícios</p>
+<h2 class="up" style="--i:1">Ganhos para as pessoas, para a gestão e para o cliente</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div class="card up" style="--i:2;display:flex;flex-direction:column;gap:18px;border-top:8px solid #DA2020">
+<p class="pill" style="background:#DA2020;color:#FFFFFF">Colaborador</p>
+<p class="body">Clareza sobre o que se espera do seu trabalho.</p>
+<p class="body">Reconhecimento com critérios iguais para todos.</p>
+<p class="body">Desenvolvimento contínuo, no próprio turno.</p>
+</div>
+<div class="card up" style="--i:3;display:flex;flex-direction:column;gap:18px;border-top:8px solid #283897">
+<p class="pill" style="background:#283897;color:#FFFFFF">Gestão da unidade</p>
+<p class="body">Acompanhamento diário de cada pessoa, com histórico.</p>
+<p class="body">Comunicação direta e registrada com a equipe.</p>
+<p class="body">Identificação rápida de lacunas de treinamento.</p>
+</div>
+<div class="card up" style="--i:4;display:flex;flex-direction:column;gap:18px;border-top:8px solid #2A295C">
+<p class="pill" style="background:#2A295C;color:#FFFFFF">Operação e cliente</p>
+<p class="body">Boas práticas de higiene e segurança reforçadas toda semana.</p>
+<p class="body">Mesmo padrão entre turnos e escalas.</p>
+<p class="body">Equipe mais engajada no atendimento.</p>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">21</p></div>
+
+</section>
+<section id="indicadores">
+<p class="eyebrow up">Como medir</p>
+<h2 class="up" style="--i:1">Indicadores que o próprio app já registra</h2>
+<div style="display:flex;gap:56px;margin-top:40px;flex:1;align-items:flex-start">
+<table class="up" style="--i:2;width:1100px;font-size:28px;color:#2A295C">
+<tr><th style="width:48%">Indicador</th><th style="width:52%">O que mostra</th></tr>
+<tr><td>Acessos e uso por semana</td><td>A adesão da equipe ao app</td></tr>
+<tr><td>Participação no quiz</td><td>O engajamento com o aprendizado</td></tr>
+<tr><td>Acertos e erros por tema</td><td>Onde reforçar os treinamentos</td></tr>
+<tr><td>Treinamentos concluídos</td><td>A cobertura da capacitação</td></tr>
+<tr><td>Média das avaliações diárias</td><td>A evolução das boas práticas</td></tr>
+<tr><td>Avaliação da gestão pela equipe</td><td>O clima e a percepção da liderança</td></tr>
+</table>
+<div class="card up" style="--i:3;flex:1;background:#283897;border-color:#283897;display:flex;flex-direction:column;gap:20px">
+<x-icon name="Chart" style="width:56px;height:56px;color:#F5C542"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon>
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:40px;font-weight:900;line-height:1.15;color:#EEF0FA">Proposta</p>
+<p style="font-size:28px;line-height:1.4;color:#D3DAFF">Apresentar estes indicadores à gerência ao fim do primeiro ciclo do piloto.</p>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">22</p></div>
+
+</section>
+<section id="historia">
+<p class="eyebrow up">06 · Como funciona</p>
+<h2 class="up" style="--i:1">De um quiz a uma plataforma, em 35 dias</h2>
+<div style="display:flex;gap:28px;margin-top:40px">
+<div class="card up" style="--i:2;flex:1;display:flex;align-items:center;gap:24px;padding:28px 36px"><p class="big" style="font-size:96px">35</p><p class="body">dias, de 02/11 a 07/12/2026</p></div>
+<div class="card up" style="--i:3;flex:1;display:flex;align-items:center;gap:24px;padding:28px 36px"><p class="big" style="font-size:96px">47</p><p class="body">versões publicadas, sempre a partir do pedido da gestão</p></div>
+<div class="card up" style="--i:4;flex:1;display:flex;align-items:center;gap:24px;padding:28px 36px"><p class="big" style="font-size:96px">3</p><p class="body">telas: celular, computador e TV</p></div>
+</div>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:20px">
+<div class="up" style="--i:5;border-top:6px solid #DA2020;padding-top:22px"><p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:900;color:#DA2020">02/11</p><p class="body" style="font-size:24px;margin-top:8px">Primeira versão: quiz, avaliação, ranking, cardápio na TV e limpeza</p></div>
+<div class="up" style="--i:6;border-top:6px solid #283897;padding-top:22px"><p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:900;color:#283897">04/11</p><p class="body" style="font-size:24px;margin-top:8px">Prêmios por categoria e TV com vídeos e animações</p></div>
+<div class="up" style="--i:7;border-top:6px solid #283897;padding-top:22px"><p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:900;color:#283897">12/11</p><p class="body" style="font-size:24px;margin-top:8px">Treinamentos com IA, destaque do dia e o nome soDEXo</p></div>
+<div class="up" style="--i:8;border-top:6px solid #283897;padding-top:22px"><p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:900;color:#283897">16/11</p><p class="body" style="font-size:24px;margin-top:8px">Quiz semanal, recados privados e Meu desempenho</p></div>
+<div class="up" style="--i:9;border-top:6px solid #283897;padding-top:22px"><p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:900;color:#283897">23 a 25/11</p><p class="body" style="font-size:24px;margin-top:8px">Base de conhecimento Sodexo, chat e avaliação da gestão</p></div>
+<div class="up" style="--i:10;border-top:6px solid #DA2020;padding-top:22px"><p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:900;color:#DA2020">07/12</p><p class="body" style="font-size:24px;margin-top:8px">Versão 1.47, com ajustes de privacidade e segurança</p></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">23</p></div>
+
+</section>
+<section id="arquitetura">
+<p class="eyebrow up">Como está construído hoje</p>
+<h2 class="up" style="--i:1">Quatro peças, cada uma com um papel</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:flex;align-items:center">
+<div class="card up" style="--i:2;width:330px;display:flex;flex-direction:column;gap:14px;padding:30px">
+<h3 style="font-size:30px">Telas</h3>
+<p class="body" style="font-size:26px">Celular da equipe</p>
+<p class="body" style="font-size:26px">Computador da gestão</p>
+<p class="body" style="font-size:26px">TV do refeitório</p>
+</div>
+<x-connector class="fade" style="--i:3;width:72px;color:#283897;border-width:4px"></x-connector>
+<div class="card up" style="--i:3;width:330px;display:flex;flex-direction:column;gap:12px;padding:30px;border-top:8px solid #F38020">
+<h3 style="font-size:30px">Cloudflare Pages</h3>
+<p class="body" style="font-size:26px">Hospeda o app e o endereço. Cada atualização no GitHub vai ao ar sozinha.</p>
+</div>
+<x-connector class="fade" style="--i:4;width:72px;color:#283897;border-width:4px"></x-connector>
+<div class="card up" style="--i:4;width:330px;display:flex;flex-direction:column;gap:12px;padding:30px;border-top:8px solid #3ECF8E">
+<h3 style="font-size:30px">Supabase</h3>
+<p class="body" style="font-size:26px">Banco de dados, arquivos, avisos no celular e tarefas agendadas.</p>
+</div>
+<x-connector class="fade" style="--i:5;width:72px;color:#283897;border-width:4px"></x-connector>
+<div class="card up" style="--i:5;width:330px;display:flex;flex-direction:column;gap:12px;padding:30px;border-top:8px solid #4285F4">
+<h3 style="font-size:30px">Gemini (IA)</h3>
+<p class="body" style="font-size:26px"><b style="color:#DA2020">Em pausa.</b> Só volta com a aprovação da Sodexo.</p>
+</div>
+</div>
+<div style="flex:1;min-height:40px"></div>
+<div class="up" style="--i:6;display:flex;gap:28px">
+<div class="feat" style="flex:1"><x-icon name="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><div><h3>Acesso por PIN</h3><p>PIN pessoal de 6 números para cada pessoa.</p></div></div>
+<div class="feat" style="flex:1"><x-icon name="Lightning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></x-icon><div><h3>App instalável</h3><p>Ícone na tela do celular e avisos, sem loja de apps.</p></div></div>
+<div class="feat" style="flex:1"><x-icon name="Trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Dados protegidos</h3><p>Recados e avaliações só para quem pode ver.</p></div></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">24</p></div>
+
+</section>
+<section id="ajustes">
+<div style="display:flex;gap:80px;flex:1;align-items:center">
+<div class="phone fade"><img src="/apresentacao/img/34b47c2dadb957dfd9566d29141e2450.jpg" alt="Termo de aceite que aparece no primeiro acesso de cada colaborador"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div><p class="eyebrow up">07 · Cuidados</p><h2 class="up" style="--i:1">Ajustes já feitos no app</h2><p class="up lead" style="--i:2;font-size:28px;margin-top:10px">Versão 1.47, de 07/12/2026</p></div>
+<div class="feat up" style="--i:3"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Termo de aceite</h3><p>No primeiro acesso, cada pessoa lê o que o app guarda e quem vê.</p></div></div>
+<div class="feat up" style="--i:4"><x-icon name="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><div><h3>PIN pessoal de 6 números</h3><p>Cada pessoa cria o seu. Números fáceis são recusados.</p></div></div>
+<div class="feat up" style="--i:5"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><div><h3>Ranking com privacidade</h3><p>A equipe vê só o pódio e a própria posição.</p></div></div>
+<div class="feat up" style="--i:6"><x-icon name="Warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></x-icon><div><h3>IA e prêmios em pausa</h3><p>Nenhum material vai para a IA. Sem prêmios, só reconhecimento.</p></div></div>
+<div class="feat up" style="--i:7"><x-icon name="Verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Só a marca Sodexo</h3><p>O logo da Natura, marca do cliente, saiu do app e da TV.</p></div></div>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">25</p></div>
+
+</section>
+<section id="governanca">
+<p class="eyebrow up">Para oficializar</p>
+<h2 class="up" style="--i:1">O que ainda depende de aprovação da Sodexo</h2>
+<div style="flex:1;min-height:24px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div class="card up" style="padding:28px;--i:2"><div class="feat"><x-icon name="Cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></x-icon><div><h3>Hospedagem</h3><p>Os dados ficam em serviços de nuvem fora dos sistemas da Sodexo.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:3"><div class="feat"><x-icon name="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></x-icon><div><h3>Administração</h3><p>A administração técnica é feita fora da Sodexo e pode passar para a TI.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:4"><div class="feat"><x-icon name="Verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>TI e Segurança</h3><p>Avaliação e homologação pela Segurança da Informação.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:5"><div class="feat"><x-icon name="Database"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></x-icon><div><h3>Proteção de dados</h3><p>Validação do termo e do uso dos dados com o DPO, pela LGPD.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:6"><div class="feat"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></x-icon><div><h3>Marca e reconhecimento</h3><p>Uso da marca Sodexo e eventuais prêmios com Comunicação e RH.</p></div></div></div>
+<div class="card up" style="padding:28px;--i:7"><div class="feat"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><div><h3>Horário de uso</h3><p>Avisos e prazos alinhados à jornada, com orientação do RH.</p></div></div></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">26</p></div>
+
+</section>
+<section id="hoje" class="navy">
+<p class="eyebrow up">Status do piloto</p>
+<h2 class="up" style="--i:1;width:1400px">Em uso na unidade, em fase de testes</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="card up" style="--i:2;display:flex;gap:24px"><x-icon name="CheckCircle" style="width:52px;height:52px;color:#5CC08E;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></x-icon><div><h3>Em uso</h3><p class="body" style="margin-top:8px">Versão 1.47, de 07/12/2026, usada pela equipe e pela gestão da unidade.</p></div></div>
+<div class="card up" style="--i:3;display:flex;gap:24px"><x-icon name="Settings" style="width:52px;height:52px;color:#F5C542;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></x-icon><div><h3>Melhoria contínua</h3><p class="body" style="margin-top:8px">Ajustada semana a semana com o retorno da gestão e da equipe.</p></div></div>
+<div class="card up" style="--i:4;display:flex;gap:24px"><x-icon name="Warning" style="width:52px;height:52px;color:#FF8A80;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></x-icon><div><h3>Não oficial</h3><p class="body" style="margin-top:8px">Ferramenta interna da unidade, sem vínculo com sistemas oficiais Sodexo ou Natura.</p></div></div>
+<div class="card up" style="--i:5;display:flex;gap:24px"><x-icon name="Globe" style="width:52px;height:52px;color:#D3DAFF;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></x-icon><div><h3>Potencial de replicação</h3><p class="body" style="margin-top:8px">Outra unidade já demonstrou interesse. Nada será levado adiante sem aval.</p></div></div>
+</div>
+<div class="foot"><img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">27</p></div>
+
+</section>
+<section id="futuro">
+<p class="eyebrow up">08 · Próximos passos</p>
+<h2 class="up" style="--i:1;width:1400px">O que propomos a partir daqui</h2>
+<div style="flex:1;min-height:40px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div class="card up" style="--i:2;display:flex;flex-direction:column;gap:16px;border-top:8px solid #DA2020">
+<p class="pill">Agora</p>
+<h3>Consolidar o piloto</h3>
+<p class="body">Toda a equipe da unidade usando o app no dia a dia.</p>
+<p class="body">Treinamentos baseados nos materiais oficiais Sodexo.</p>
+</div>
+<div class="card up" style="--i:3;display:flex;flex-direction:column;gap:16px;border-top:8px solid #283897">
+<p class="pill">Fim do ciclo</p>
+<h3>Mostrar resultados</h3>
+<p class="body">Apresentar os indicadores do piloto à gerência.</p>
+<p class="body">Reconhecer o pódio de cada categoria e ouvir a equipe.</p>
+</div>
+<div class="card up" style="--i:4;display:flex;flex-direction:column;gap:16px;border-top:8px solid #2A295C">
+<p class="pill">Com aval</p>
+<h3>Avaliar a ampliação</h3>
+<p class="body">Validação com TI, Segurança da Informação e LGPD.</p>
+<p class="body">Se aprovado, um piloto em outra unidade da região Norte.</p>
+</div>
+</div>
+<div class="foot"><img src="/apresentacao/img/5012e03be4d15e9a2370f321326d15b9.svg" alt="Sodexo"><p class="ft">soDEXo · Iniciativa piloto da unidade Natura · Uso interno</p><p class="pg">28</p></div>
+
+</section>
+<section id="encerramento" class="dark">
+<div style="position:absolute;left:1280px;top:0px;width:640px;height:1080px;background:#283897;opacity:.55"></div>
+<div class="up" style="display:flex;align-items:center;gap:28px">
+<img src="/apresentacao/img/8cd929458821dd80272ff6a479584162.svg" alt="Logo Sodexo" style="width:220px;height:74px;object-fit:contain">
+<div style="width:2px;height:64px;background:rgba(255,255,255,.35)"></div>
+<p style="font-family:'Nunito',Verdana,sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#B9C0E6">UNIDADE NATURA</p>
+</div>
+<div style="flex:1"></div>
+<h1 class="up" style="--i:1;font-size:160px;font-weight:900;line-height:1;color:#EEF0FA">Obrigado</h1>
+<p class="up lead" style="--i:2;margin-top:28px;width:1060px">Estamos à disposição para dúvidas, sugestões e para os próximos passos que a gerência considerar adequados.</p>
+<div style="flex:1"></div>
+<div class="up" style="--i:3;display:flex;align-items:center;gap:24px">
+<img src="/apresentacao/img/a2d993bd7248d875099d0469cca95b61.png" alt="Ícone do app soDEXo" style="width:88px;height:88px;border-radius:22px;object-fit:contain">
+<div><p style="font-family:'Nunito',Verdana,sans-serif;font-size:32px;font-weight:900;color:#EEF0FA">so<span style="color:#FF8A80">DEX</span>o · Unidade Natura</p><p class="body" style="font-size:24px">Iniciativa piloto e interna da unidade. Não é um sistema oficial Sodexo ou Natura.</p></div>
+</div>
+
+</section>
+</div>
+<div id="ui" role="toolbar" aria-label="Controles da apresentação">
+  <button id="bPrev" aria-label="Voltar" title="Voltar (seta para a esquerda)"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <span id="cnt">1 / 29</span>
+  <button id="bNext" aria-label="Passar" title="Passar (seta para a direita)"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button id="bFull" aria-label="Tela cheia" title="Tela cheia (F)"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <span id="live" title="A gestão está passando os slides pelo soDEXo">Ao vivo</span>
+</div>
+<script>
+(function(){
+const N=29,SUPA='https://qnimcdnalsubrdoppiig.supabase.co',KEY='sb_publishable_7JIZUg8xGvZFV9RFZ53XNQ_bdSOzAbE';
+const q=new URLSearchParams(location.search),PREV=q.has('p');
+const stage=document.getElementById('stage'),secs=[].slice.call(stage.children),cnt=document.getElementById('cnt');
+let cur=-1;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+function go(i){
+  i=Math.max(0,Math.min(N-1,i|0));if(i===cur)return;
+  if(cur>=0)secs[cur].classList.remove('on');
+  cur=i;secs[i].classList.add('on');
+  if(!PREV){cnt.textContent=(i+1)+' / '+N;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+}
+let ini=parseInt(q.get('s')||'',10);
+if(isNaN(ini))ini=parseInt((location.hash||'').slice(1),10)-1;
+go(isNaN(ini)?0:ini);
+if(PREV){
+  document.body.classList.add('np');
+  addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(d&&typeof d.slide==='number')go(d.slide)});
+  return;
+}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+function full(){const d=document,el=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+  else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)try{f.call(el)}catch(e){}}}
+document.getElementById('bPrev').onclick=e=>{e.stopPropagation();prev()};
+document.getElementById('bNext').onclick=e=>{e.stopPropagation();next()};
+document.getElementById('bFull').onclick=e=>{e.stopPropagation();full()};
+document.getElementById('ui').addEventListener('click',e=>e.stopPropagation());
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter','n','N'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace','p','P'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){go(0)}else if(k==='End'){go(N-1)}
+  else if(k==='f'||k==='F'){full()}
+});
+/* toque/clique: lado esquerdo volta, o resto passa */
+stage.addEventListener('click',e=>{(e.clientX<innerWidth*0.3)?prev():next()});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){dx<0?next():prev()}},{passive:true});
+/* esconde controles e cursor parado */
+let idleT;function mexeu(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}
+['mousemove','touchstart','keydown'].forEach(ev=>addEventListener(ev,mexeu,{passive:true}));mexeu();
+/* passador do soDEXo: segue o slide escolhido pela gestão */
+let ultimo=null;
+async function seguir(){
+  try{
+    const r=await fetch(SUPA+'/rest/v1/rpc/apresentacao_estado',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+    const j=await r.json();
+    if(j&&typeof j.slide==='number'){
+      document.body.classList.toggle('aovivo',!!j.ao_vivo);
+      if(j.ao_vivo&&j.em!==ultimo)go(j.slide);
+      ultimo=j.em;
+    }
+  }catch(e){}
+  setTimeout(seguir,document.hidden?4000:700);
+}
+seguir();
+})();
+</script>
+</body>
+</html>

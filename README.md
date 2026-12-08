@@ -15,3 +15,5 @@ Portal interno e **não oficial** da equipe Sodexo na unidade Natura: avaliaçõ
 - Meu desempenho: feedback automático individual (pontos fortes, pontos de atenção, de onde vêm os pontos e como subir).
 
 Os dados ficam no Supabase. Os PINs não ficam neste repositório.
+
+- Apresentação: abre em `/a` (ou `/apresentacao/`). Quem abre o link só assiste. A gestão passa os slides em **TV → Apresentação** (passar, voltar, prévia do próximo slide e anotações); a TV segue pelo Supabase (`apresentacao_estado` / `apresentacao_ir`).

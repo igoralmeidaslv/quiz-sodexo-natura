@@ -2,7 +2,7 @@
    - Página: sempre busca a versão mais nova na internet (rede primeiro); sem internet, usa a cópia salva.
    - Dados (Supabase) nunca passam pelo cache.
    - Cada publicação troca a VERSION, e o app se atualiza sozinho. */
-const VERSION='20261208171725';
+const VERSION='20261208202708';
 const CACHE='quiznatura-'+VERSION;
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./apple-touch-icon.png'];
 
@@ -20,6 +20,8 @@ self.addEventListener('fetch',e=>{
   const req=e.request,u=new URL(req.url);
   if(req.method!=='GET'||u.origin!==self.location.origin)return;
   if(u.pathname.endsWith('/version.json')||u.pathname.endsWith('/sw.js'))return;
+  /* apresentação (/apresentacao e /a): página própria, fora do cache do app */
+  if(u.pathname==='/a'||u.pathname==='/a/'||u.pathname.startsWith('/apresentacao'))return;
   if(req.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html')){
     const rede=fetch(req,{cache:'no-store'}).then(r=>{
       if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c))}
