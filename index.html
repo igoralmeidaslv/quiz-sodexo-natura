@@ -1333,7 +1333,7 @@ const MOCK=(()=>{
 })();
 
 /* ---------- App (PWA) ---------- */
-const APP_VERSION='20261207083042';const APP_NUM='1.49';
+const APP_VERSION='20261208171725';const APP_NUM='1.50';
 let instalarEvt=null;
 const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})();
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -2464,7 +2464,7 @@ function lerVideo(f){return new Promise(res=>{const v=document.createElement('vi
   const fim=r=>{try{URL.revokeObjectURL(u)}catch(e){}res(r)};
   v.onloadedmetadata=()=>fim({d:v.duration,w:v.videoWidth,h:v.videoHeight});v.onerror=()=>fim(null);setTimeout(()=>fim(null),15000);v.src=u})}
 function enviarArquivo(url,f,aoProgresso){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',url);
-  x.setRequestHeader('apikey',SUPA_KEY);x.setRequestHeader('Content-Type',f.type);x.setRequestHeader('x-upsert','false');
+  x.setRequestHeader('apikey',SUPA_KEY);x.setRequestHeader('Content-Type',f.type);x.setRequestHeader('x-upsert','false');x.setRequestHeader('cache-control','max-age=31536000');
   x.upload.onprogress=e=>{if(e.lengthComputable)aoProgresso(Math.round(e.loaded/e.total*100))};
   x.onload=()=>x.status>=200&&x.status<300?res():rej(new Error('falha no envio ('+x.status+'). Tente de novo.'));
   x.onerror=()=>rej(new Error('a internet caiu durante o envio. Tente de novo.'));x.send(f)})}
@@ -3737,7 +3737,7 @@ function trColetar(){
 }
 async function trEnviarVideo(f,id){
   if(!/^video\//.test(f.type)&&!/\.mov$/i.test(f.name))throw new Error('Escolha um arquivo de vídeo (MP4, WebM ou MOV).');
-  if(f.size>50*1024*1024)throw new Error(`O vídeo tem ${(f.size/1048576).toFixed(0)} MB. O máximo é 50 MB. Dica: no celular, grave em 720p ou use um app para comprimir.`);
+  if(f.size>25*1024*1024)throw new Error(`O vídeo tem ${(f.size/1048576).toFixed(0)} MB. O máximo é 25 MB. Dica: no celular, grave em 720p ou use um app para comprimir.`);
   const tipo=f.type||'video/quicktime';
   toast('Lendo o vídeo…');const info=await capaVideo(f);
   let path,dur=info?Math.round(info.d||0):0,capa=info?info.capa:'';
