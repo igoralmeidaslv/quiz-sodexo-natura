@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>soDEXo mudou de endereço</title><style>body{font-family:system-ui,sans-serif;background:#F2F4FA;color:#283897;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#283897;font-weight:700}</style></head><body><div><h1>soDEXo mudou de endereço</h1><p>Você será levado ao endereço novo em instantes.</p><p><a id="lnk" href="https://sodexo-dex.sodexo-dex.workers.dev/">Toque aqui se não abrir</a></p><p>Se você instalou o app no celular, abra o endereço novo e instale de novo.</p></div><script>
+(function(){
+  var NOVO='https://sodexo-dex.sodexo-dex.workers.dev';
+  var BASE='/quiz-sodexo-natura/';
+  var p=location.pathname; if(p.indexOf(BASE)===0)p=p.slice(BASE.length); else p=p.replace(/^\//,'');
+  var destino=NOVO+'/'+p+location.search+location.hash;
+  var limpar=Promise.resolve();
+  try{
+    if('serviceWorker' in navigator)limpar=navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))});
+    if(window.caches)limpar=limpar.then(function(){return caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})});
+  }catch(e){}
+  var ir=function(){location.replace(destino)};
+  limpar.then(ir,ir); setTimeout(ir,1500);
+  document.addEventListener('DOMContentLoaded',function(){var a=document.getElementById('lnk');if(a)a.href=destino});
+})();
+</script></body></html>
